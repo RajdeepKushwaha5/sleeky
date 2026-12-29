@@ -5,7 +5,7 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
     problem: {
       title: "The Challenge",
       content:
-        "Company policies drift out of compliance silently. Teams edit documents in isolation, regulations change, and nobody notices the gaps until an audit does. Worse, letting a single AI agent draft, review, and approve its own changes is a governance non-starter — you can't trust a system that grades its own homework.",
+        "Company policies drift out of compliance silently. Teams edit documents in isolation, regulations change, and nobody notices the gaps until an audit does. Worse, letting a single AI agent draft, review, and approve its own changes is a governance non-starter: you can't trust a system that grades its own homework.",
       highlights: [
         "Silent compliance drift against GDPR and SOC2",
         "No auditable trail of who changed what, and why",
@@ -16,7 +16,7 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
     process: {
       title: "The Approach",
       content:
-        "I treated policies as version-controlled artifacts living in git, then modeled the workflow as separate AI agents with strictly enforced segregation of duties — the agent that drafts a fix is never the one that reviews or approves it. Every regulatory claim had to trace back to a specific checklist item, so nothing is asserted without a citation.",
+        "I treated policies as version-controlled artifacts living in git, then modeled the workflow as separate AI agents with strictly enforced segregation of duties: the agent that drafts a fix is never the one that reviews or approves it. Every regulatory claim had to trace back to a specific checklist item, so nothing is asserted without a citation.",
       highlights: [
         "Policies as auditable, version-controlled git documents",
         "Segregation of duties enforced across distinct agents",
@@ -39,7 +39,7 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
     results: {
       title: "The Outcome",
       content:
-        "Redline won 1st place at the GitAgent Hackathon. It demonstrates that compliance automation can be both autonomous and trustworthy — a system that catches gaps, fixes them with citations, and can never quietly approve its own work.",
+        "Redline won 1st place at the GitAgent Hackathon. It demonstrates that compliance automation can be both autonomous and trustworthy: a system that catches gaps, fixes them with citations, and can never quietly approve its own work.",
       highlights: [
         "1st place, GitAgent Hackathon",
         "Autonomous compliance without self-approval",
@@ -58,7 +58,7 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
     problem: {
       title: "The Challenge",
       content:
-        "When a data pipeline breaks, resolving it means jumping between OpenMetadata, the warehouse, lineage graphs, and a dozen dashboards — all coordinated by hand. Metadata catalogs know the shape of the data but do nothing when something goes wrong. The knowledge exists; the action doesn't.",
+        "When a data pipeline breaks, resolving it means jumping between OpenMetadata, the warehouse, lineage graphs, and a dozen dashboards, all coordinated by hand. Metadata catalogs know the shape of the data but do nothing when something goes wrong. The knowledge exists; the action doesn't.",
       highlights: [
         "Incident response scattered across disconnected tools",
         "Manual coordination on every data quality failure",
@@ -69,7 +69,7 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
     process: {
       title: "The Approach",
       content:
-        "Rather than build another dashboard, I turned OpenMetadata into a control plane and put an AI orchestrator on top. The hard call was architecture: a single monolithic agent couldn't reason across detection, lineage, and remediation reliably, so I used a LangGraph supervisor routing to 12 focused specialist agents — each good at one job — with idempotent write-backs so repeated runs never corrupt state.",
+        "Rather than build another dashboard, I turned OpenMetadata into a control plane and put an AI orchestrator on top. The hard call was architecture: a single monolithic agent couldn't reason across detection, lineage, and remediation reliably, so I used a LangGraph supervisor routing to 12 focused specialist agents, each good at one job, with idempotent write-backs so repeated runs never corrupt state.",
       highlights: [
         "OpenMetadata reframed as an action layer, not just a catalog",
         "LangGraph supervisor pattern over 12 specialist agents",
@@ -94,7 +94,7 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
       content:
         "MetaFlow won the OpenMetadata Hackathon in the MCP Ecosystem & AI Agents track. It shows what a data catalog becomes when it can act: incidents get detected, reasoned about, and resolved with a proposed fix before a human is ever paged.",
       highlights: [
-        "Winner — OpenMetadata Hackathon (MCP & AI Agents track)",
+        "Winner, OpenMetadata Hackathon (MCP & AI Agents track)",
         "Detection-to-resolution without manual coordination",
         "Fixes arrive as reviewable PRs, not alerts",
         "Native integration back into OpenMetadata",
@@ -111,7 +111,7 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
     problem: {
       title: "The Challenge",
       content:
-        "Post-transformer architectures like the Baby Dragon Hatchling (BDH) are fascinating but abstract — papers describe sparse activation and Hebbian memory, but you can't feel the difference from a GPT without running experiments. And any interactive explainer that phones home to a server for inference is slow, costly, and breaks the moment traffic spikes.",
+        "Post-transformer architectures like the Baby Dragon Hatchling (BDH) are fascinating but abstract: papers describe sparse activation and Hebbian memory, but you can't feel the difference from a GPT without running experiments. And any interactive explainer that phones home to a server for inference is slow, costly, and breaks the moment traffic spikes.",
       highlights: [
         "Novel architectures are hard to grasp from papers alone",
         "No intuitive way to compare BDH against a GPT baseline",
@@ -122,7 +122,7 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
     process: {
       title: "The Approach",
       content:
-        "I trained both models small enough to ship (BDH ~229K params, GPT ~148K) and made a deliberate bet: run everything in the browser. Exporting the PyTorch models to ONNX and running them via ONNX Runtime Web on WebAssembly meant zero server calls — every neuron activation, attention flow, and memory update is computed live on the visitor's machine as they type.",
+        "I trained both models small enough to ship (BDH ~229K params, GPT ~148K) and made a deliberate bet: run everything in the browser. Exporting the PyTorch models to ONNX and running them via ONNX Runtime Web on WebAssembly meant zero server calls: every neuron activation, attention flow, and memory update is computed live on the visitor's machine as they type.",
       highlights: [
         "Trained compact BDH and GPT models for the browser",
         "PyTorch → ONNX → ONNX Runtime Web (WebAssembly)",
@@ -145,10 +145,10 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
     results: {
       title: "The Outcome",
       content:
-        "DragonBrain turns an abstract research architecture into something you can poke at and understand in seconds, running entirely in the browser. It makes the case for BDH's efficiency tangible — you watch it stay sparse and memory-flat while the GPT baseline saturates.",
+        "DragonBrain turns an abstract research architecture into something you can poke at and understand in seconds, running entirely in the browser. It makes the case for BDH's efficiency tangible: you watch it stay sparse and memory-flat while the GPT baseline saturates.",
       highlights: [
         "Complex architecture made intuitive and interactive",
-        "Runs anywhere, instantly — nothing to install or host",
+        "Runs anywhere, instantly, with nothing to install or host",
         "BDH's efficiency claims made visible and measurable",
         "Educational tool that doubles as a research demo",
       ],

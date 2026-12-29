@@ -55,7 +55,6 @@ smooth scrolling, a macOS‑style dock, dark/light themes, and a generated CAD�
 | ![Navigation](https://img.shields.io/badge/Nav-Cmd_K_·_J%2FK-yellowgreen) | **Command & Keys**     | Command menu (⌘K) and J/K keyboard section navigation                  |
 | ![Optimization](https://img.shields.io/badge/SEO-Optimized-red)           | **SEO & PWA**          | JSON‑LD structured data, sitemap, robots, RSS, OG images, web manifest |
 | ![Security](https://img.shields.io/badge/Security-Hardened-critical)      | **Secure**             | Security headers, rate‑limited APIs, input validation with Zod         |
-| ![Contact](https://img.shields.io/badge/Contact-Telegram-26A5E4)          | **Contact Form**       | Messages delivered straight to Telegram with rate limiting             |
 | ![vCard](https://img.shields.io/badge/Extras-vCard-lightgrey)             | **Extras**             | Downloadable vCard, visitor counter, custom cursor, oneko cat          |
 
 ---
@@ -88,7 +87,7 @@ The portfolio renders as a single scrollable page composed of focused sections:
 
 **Hero** · **About** · **Live Status** · **Experience** · **Projects** · **Tech Stack** ·
 **Testimonials** · **Blog** · **GitHub Contributions** · **Open‑Source Contributions** ·
-**Awards** · **Certifications** · **Library** · **Contact**
+**Awards** · **Certifications** · **Library**
 
 ---
 
@@ -119,7 +118,7 @@ npm run dev
 Open **[http://localhost:1729](http://localhost:1729)** in your browser.
 
 > The site runs without any keys, but integration‑backed sections (AI chat, Spotify,
-> WakaTime, contact form, visitor counter) require the corresponding variables.
+> WakaTime, visitor counter) require the corresponding variables.
 
 ---
 
@@ -150,10 +149,6 @@ WAKATIME_SHARE_URL=your_wakatime_share_json_url
 # ── Visitor Counter & Rate Limiting (Upstash Redis) ────
 UPSTASH_REDIS_REST_URL=your_upstash_redis_url
 UPSTASH_REDIS_REST_TOKEN=your_upstash_redis_token
-
-# ── Contact Form (Telegram) ────────────────────────────
-TELEGRAM_BOT_TOKEN=your_bot_token
-TELEGRAM_CHAT_ID=your_chat_id
 ```
 
 | Variable                                           | Used for                                   |
@@ -164,7 +159,6 @@ TELEGRAM_CHAT_ID=your_chat_id
 | `SPOTIFY_CLIENT_ID` / `_SECRET` / `_REFRESH_TOKEN` | Spotify now‑playing & recently‑played      |
 | `WAKATIME_SHARE_URL`                               | Coding metrics                             |
 | `UPSTASH_REDIS_REST_URL` / `_TOKEN`                | Visitor counter & API rate limiting        |
-| `TELEGRAM_BOT_TOKEN` / `TELEGRAM_CHAT_ID`          | Contact form delivery                      |
 
 > A helper script is available to mint a Spotify refresh token: `node scripts/get-spotify-token.js`.
 
@@ -176,8 +170,8 @@ TELEGRAM_CHAT_ID=your_chat_id
 sleeky/
 ├── src/
 │   ├── app/
-│   │   ├── (app)/                  # Public site (home, projects, blog, contact, docs)
-│   │   ├── api/                    # Route handlers: chatbot, contact, spotify, wakatime, visitors, blog
+│   │   ├── (app)/                  # Public site (home, projects, blog, docs)
+│   │   ├── api/                    # Route handlers: chatbot, spotify, wakatime, visitors, blog
 │   │   ├── og/ · rss/ · vcard/     # OG image, RSS feed, vCard endpoints
 │   │   ├── sitemap.ts · robots.ts · manifest.ts
 │   │   └── layout.tsx
@@ -223,7 +217,6 @@ sleeky/
 | Endpoint                          | Purpose                                |
 | :-------------------------------- | :------------------------------------- |
 | `/api/chatbot`                    | Gemini‑powered AI assistant            |
-| `/api/contact`                    | Contact form → Telegram (rate limited) |
 | `/api/spotify/now-playing`        | Current Spotify track                  |
 | `/api/spotify/recently-played`    | Recently played Spotify tracks         |
 | `/api/spotify/auth` · `/callback` | Spotify OAuth helper flow              |

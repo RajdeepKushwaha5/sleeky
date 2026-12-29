@@ -6,13 +6,15 @@ import {
 } from "@/components/ui/marquee";
 
 import { TESTIMONIALS_1, TESTIMONIALS_2 } from "../../data/testimonials";
-import { Panel } from "../panel";
+import { Panel, PanelHeader, PanelTitle } from "../panel";
 import { TestimonialItem } from "./testimonial-item";
 
 export function TestimonialsMarquee() {
   return (
     <Panel id="testimonials" className="before:z-11 after:z-10">
-      <h2 className="sr-only">Testimonials</h2>
+      <PanelHeader>
+        <PanelTitle>Kind Words</PanelTitle>
+      </PanelHeader>
 
       <Marquee>
         <MarqueeFade side="left" />

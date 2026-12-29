@@ -49,9 +49,8 @@ function CommandDialog({
       </DialogHeader>
 
       <DialogContent
-        className="overflow-hidden rounded-2xl border border-border/25 bg-card/95 p-0 backdrop-blur-md max-sm:top-16 max-sm:translate-y-0"
+        className="overflow-hidden rounded-none border border-foreground/20 bg-background p-0 max-sm:top-16 max-sm:translate-y-0"
         data-slot="command-dialog-content"
-        overlay={false}
       >
         <Command
           className={cn(
@@ -95,7 +94,7 @@ function CommandInput({
       <CommandPrimitive.Input
         data-slot="command-input"
         className={cn(
-          "flex h-10 w-full rounded-lg bg-transparent py-3 font-mono text-sm outline-hidden placeholder:text-muted-foreground disabled:cursor-not-allowed disabled:opacity-50",
+          "flex h-10 w-full rounded-lg bg-transparent py-3 text-base outline-hidden placeholder:text-muted-foreground disabled:cursor-not-allowed disabled:opacity-50 sm:text-[15px]",
           className
         )}
         {...props}
@@ -126,7 +125,7 @@ function CommandEmpty({
   return (
     <CommandPrimitive.Empty
       data-slot="command-empty"
-      className="py-8 text-center font-mono text-sm"
+      className="py-8 text-center text-[15px] text-foreground/62"
       {...props}
     />
   );
@@ -170,7 +169,7 @@ function CommandItem({
     <CommandPrimitive.Item
       data-slot="command-item"
       className={cn(
-        "relative flex cursor-default items-center gap-2 rounded-full px-3 py-2 text-sm outline-hidden transition-colors select-none data-[disabled=true]:pointer-events-none data-[disabled=true]:opacity-50 data-[selected=true]:bg-foreground/10 data-[selected=true]:text-foreground [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 [&_svg:not([class*='text-'])]:text-foreground/60",
+        "relative flex cursor-default items-center gap-2 px-3 py-2 text-[15px] outline-hidden transition-colors select-none data-[disabled=true]:pointer-events-none data-[disabled=true]:opacity-50 data-[selected=true]:bg-foreground/10 data-[selected=true]:text-foreground [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 [&_svg:not([class*='text-'])]:text-foreground/60",
         className
       )}
       {...props}

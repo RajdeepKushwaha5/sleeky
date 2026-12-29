@@ -80,7 +80,7 @@ export function Chatbot() {
     } catch {
       const errorMessage: Message = {
         id: (Date.now() + 1).toString(),
-        text: "Unable to connect right now. Please try again or use the contact form.",
+        text: "Unable to connect right now. Please try again or email me.",
         sender: "bot",
         timestamp: new Date(),
       };

@@ -81,7 +81,6 @@ He's driven by the thrill of building real-world applications, constantly learni
    - WakaTime coding statistics
    - GitHub contributions visualization
    - Blog system with MDX support
-   - Contact form with Telegram bot
 
 ## Education & Learning
 - Completed: ChatGPT Prompt Engineering for Developers (DeepLearning.AI)

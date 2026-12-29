@@ -11,7 +11,7 @@ export const USER: User = {
   flipSentences: [
     "Full Stack Developer",
     "AI Engineer",
-    "Open Source Contributor",
+    "Open Source Developer",
     "Building with LLMs",
     "Playing with Large Language Models",
   ],
@@ -34,9 +34,9 @@ Full Stack Developer and AI Engineer building elegant solutions for complex prob
 
 ### What I Do
 
-- **Modern Web Apps** — Responsive frontends and robust backends using the MERN stack.
-- **AI Integration** — LLM-powered features, intelligent agents, and Generative AI pipelines.
-- **Product-Focused** — E-commerce, real-time apps, and AI tools that make a difference.
+- **Modern Web Apps**: Responsive frontends and robust backends using the MERN stack.
+- **AI Integration**: LLM-powered features, intelligent agents, and Generative AI pipelines.
+- **Product-Focused**: E-commerce, real-time apps, and AI tools that make a difference.
 
 ---
 

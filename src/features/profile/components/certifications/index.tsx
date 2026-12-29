@@ -16,6 +16,7 @@ export function Certifications() {
       <CollapsibleList
         items={CERTIFICATIONS}
         max={4}
+        className="grid gap-x-8 sm:grid-cols-2"
         renderItem={(item) => <CertificationItem certification={item} />}
       />
     </Panel>

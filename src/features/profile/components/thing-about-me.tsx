@@ -5,7 +5,7 @@ const THINGS = [
     emoji: "🔍",
     text: (
       <>
-        Curious by nature — I enjoy learning how things work, especially in tech
+        Curious by nature. I enjoy learning how things work, especially in tech
         and programming.
       </>
     ),
@@ -70,7 +70,7 @@ export function ThingAboutMe() {
           ))}
 
           <p className="mt-1 font-serif text-xs text-muted-foreground/35 italic">
-            *this is just the surface — the rest shows up in what I build.
+            *this is just the surface, the rest shows up in what I build.
           </p>
         </div>
       </PanelContent>

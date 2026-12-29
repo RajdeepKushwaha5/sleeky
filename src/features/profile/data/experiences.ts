@@ -79,7 +79,7 @@ Producing regression tests and a comparison report on how MeshLab and ParaView a
     positions: [
       {
         id: "cognee-oss-contributor",
-        title: "Open Source Contributor",
+        title: "Open Source Developer",
         employmentPeriod: {
           start: "07.2026",
           end: "07.2026",
@@ -88,7 +88,7 @@ Producing regression tests and a comparison report on how MeshLab and ParaView a
         icon: "code",
         description: `Contributed to Cognee, the open-source AI memory engine for building knowledge graphs and persistent context, across both the Rust core ([cognee-rs](https://github.com/topoteretes/cognee-rs/pulls?q=is%3Apr+author%3ARajdeepKushwaha5+is%3Amerged)) and the Python platform ([cognee](https://github.com/topoteretes/cognee/pull/3762)).
 
-**LLM Provider Layer (Rust):** Extended the engine's model support by adding a native Anthropic Messages API adapter (system-message hoisting, forced-tool structured output, prefix stripping) and an Azure OpenAI adapter, then routed Ollama, Mistral, Gemini, and custom OpenAI-compatible providers through a single shared adapter factory — refactored out of duplicated construction logic across the component manager and HTTP server.
+**LLM Provider Layer (Rust):** Extended the engine's model support by adding a native Anthropic Messages API adapter (system-message hoisting, forced-tool structured output, prefix stripping) and an Azure OpenAI adapter, then routed Ollama, Mistral, Gemini, and custom OpenAI-compatible providers through a single shared adapter factory, refactored out of duplicated construction logic across the component manager and HTTP server.
 
 **Performance & Reliability (Rust):** Bounded summarization concurrency with equal-jitter backoff to eliminate rate-limit stalls and thundering-herd retries, added batched multi-chunk graph extraction to cut extraction requests from N to ceil(N / group_size), and built a deterministic ThrottleLlm rate-limit instrument for measuring cognify behavior under provider limits.
 
@@ -113,7 +113,7 @@ Producing regression tests and a comparison report on how MeshLab and ParaView a
     positions: [
       {
         id: "mllam-oss-contributor",
-        title: "Open Source Contributor",
+        title: "Open Source Developer",
         employmentPeriod: {
           start: "02.2026",
           end: "04.2026",
@@ -144,7 +144,7 @@ Producing regression tests and a comparison report on how MeshLab and ParaView a
     positions: [
       {
         id: "openmetadata-oss-contributor",
-        title: "Open Source Contributor",
+        title: "Open Source Developer",
         employmentPeriod: {
           start: "04.2026",
           end: "04.2026",
@@ -180,7 +180,7 @@ Producing regression tests and a comparison report on how MeshLab and ParaView a
     positions: [
       {
         id: "accomplish-oss-contributor",
-        title: "Open Source Contributor",
+        title: "Open Source Developer",
         employmentPeriod: {
           start: "02.2026",
           end: "03.2026",

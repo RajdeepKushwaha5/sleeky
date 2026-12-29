@@ -1,7 +1,4 @@
-"use client";
-
-import { ArrowUpRightIcon, GitPullRequestArrowIcon } from "lucide-react";
-import React from "react";
+import { PixelIcon } from "@/components/pixel-icon";
 
 import type { OSSContribution } from "../../types/oss-contributions";
 
@@ -11,40 +8,28 @@ export function OSSContributionItem({
   contribution: OSSContribution;
 }) {
   return (
-    <div className="group/oss flex items-center transition-colors hover:bg-foreground/[0.025]">
-      <div
-        className="mx-4 flex size-8 shrink-0 items-center justify-center text-[#8250df] transition-colors dark:text-[#a371f7]"
-        aria-hidden
-      >
-        <GitPullRequestArrowIcon className="size-4" />
-      </div>
-
-      <div className="flex flex-1 items-center gap-3 overflow-hidden py-4 pr-2 sm:py-5 sm:pr-4">
-        <div className="min-w-0 flex-1">
-          <h3 className="mb-1 truncate leading-snug font-medium text-foreground/82 transition-colors group-hover/oss:text-foreground">
-            {contribution.title}
-            <span className="ml-2 inline-flex rounded-md border border-border/15 bg-foreground/[0.03] px-1.5 py-0.5 align-middle font-mono text-[0.65rem] font-medium text-muted-foreground">
-              {contribution.year}
-            </span>
-          </h3>
-          <p className="text-sm text-foreground/45">
-            Contributed to{" "}
-            <span className="font-medium text-foreground/58">
-              {contribution.organization}
-            </span>
-          </p>
-        </div>
-
-        <a
-          href={contribution.url}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="flex size-8 shrink-0 items-center justify-center text-foreground/32 transition-all duration-200 hover:text-foreground"
-          aria-label={`View ${contribution.title}`}
-        >
-          <ArrowUpRightIcon className="size-4" />
-        </a>
-      </div>
-    </div>
+    <a
+      href={contribution.url}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="group flex items-start gap-3.5 py-3 text-[15px] leading-snug"
+    >
+      <PixelIcon
+        name="merge"
+        className="hop mt-0.5 shrink-0 text-[#8250df] dark:text-[#a371f7]"
+      />
+      <span className="min-w-0 flex-1">
+        <strong className="line-clamp-2 font-semibold wrap-break-word text-foreground sm:line-clamp-1">
+          {contribution.title}
+        </strong>
+        <span className="mt-1 block text-sm text-foreground/62">
+          {contribution.organization} · {contribution.year}
+        </span>
+      </span>
+      <PixelIcon
+        name="external"
+        className="mt-1 shrink-0 text-foreground/45 transition-colors group-hover:text-foreground"
+      />
+    </a>
   );
 }

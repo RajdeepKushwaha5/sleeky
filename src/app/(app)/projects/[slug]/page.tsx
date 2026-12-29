@@ -1,24 +1,14 @@
-import {
-  ArrowLeft,
-  CheckCircle2,
-  ExternalLink,
-  Github,
-  Lightbulb,
-  Rocket,
-  Settings,
-  Target,
-} from "lucide-react";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
-import { Button } from "@/components/ui/button";
+import { PixelIcon } from "@/components/pixel-icon";
 import { ScrollProgress } from "@/components/ui/scroll-progress";
+import { PixelLandscape } from "@/features/landscape/components/pixel-landscape";
 import { PROJECTS } from "@/features/profile/data/projects";
 import { getCaseStudy } from "@/features/projects/data/case-studies";
 import type { CaseStudySection } from "@/features/projects/types/case-study";
-import { cn } from "@/lib/utils";
 
 export async function generateStaticParams() {
   // Only generate pages for projects with case studies
@@ -46,88 +36,25 @@ export async function generateMetadata({
   };
 }
 
-function SectionIcon({
-  type,
-}: {
-  type: "problem" | "process" | "solution" | "results";
-}) {
-  const iconClass = "size-5";
-  switch (type) {
-    case "problem":
-      return <Target className={iconClass} />;
-    case "process":
-      return <Settings className={iconClass} />;
-    case "solution":
-      return <Lightbulb className={iconClass} />;
-    case "results":
-      return <Rocket className={iconClass} />;
-  }
-}
-
-function CaseStudySectionComponent({
-  section,
-  type,
-  index,
-}: {
-  section: CaseStudySection;
-  type: "problem" | "process" | "solution" | "results";
-  index: number;
-}) {
-  const colors = {
-    problem: "from-foreground/5 to-transparent border-foreground/10",
-    process: "from-foreground/5 to-transparent border-foreground/10",
-    solution: "from-foreground/5 to-transparent border-foreground/10",
-    results: "from-foreground/5 to-transparent border-foreground/10",
-  };
-
-  const iconColors = {
-    problem: "text-foreground/60 bg-foreground/5",
-    process: "text-foreground/60 bg-foreground/5",
-    solution: "text-foreground/60 bg-foreground/5",
-    results: "text-foreground/60 bg-foreground/5",
-  };
-
+function Section({ section }: { section: CaseStudySection }) {
   return (
-    <section
-      className={cn(
-        "relative overflow-hidden rounded-2xl border bg-gradient-to-br p-6 md:p-8",
-        colors[type]
+    <section>
+      <h2 className="font-serif text-2xl font-semibold tracking-[-0.01em]">
+        {section.title}
+      </h2>
+      <p className="mt-3 text-base leading-[1.75] text-foreground/70">
+        {section.content}
+      </p>
+      {section.highlights && section.highlights.length > 0 && (
+        <ul className="mt-4 grid gap-x-8 gap-y-2.5 text-[15px] leading-relaxed text-foreground/70 sm:grid-cols-2">
+          {section.highlights.map((highlight) => (
+            <li key={highlight} className="flex items-start gap-3">
+              <PixelIcon name="check" className="mt-1.5 shrink-0" />
+              {highlight}
+            </li>
+          ))}
+        </ul>
       )}
-    >
-      {/* Section Number */}
-      <div className="absolute top-4 right-4 font-mono text-6xl font-bold text-foreground/5 select-none">
-        {String(index + 1).padStart(2, "0")}
-      </div>
-
-      <div className="relative space-y-4">
-        {/* Header */}
-        <div className="flex items-center gap-3">
-          <div className={cn("rounded-xl p-2.5", iconColors[type])}>
-            <SectionIcon type={type} />
-          </div>
-          <h2 className="font-serif text-xl font-semibold md:text-2xl">
-            {section.title}
-          </h2>
-        </div>
-
-        {/* Content */}
-        <p className="leading-relaxed text-foreground/70">{section.content}</p>
-
-        {/* Highlights */}
-        {section.highlights && section.highlights.length > 0 && (
-          <ul className="mt-4 grid gap-2 sm:grid-cols-2">
-            {section.highlights.map((highlight, i) => (
-              <li
-                key={i}
-                className="flex items-start gap-2 text-sm text-foreground/60"
-              >
-                <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-foreground/40" />
-                {highlight}
-              </li>
-            ))}
-          </ul>
-        )}
-      </div>
     </section>
   );
 }
@@ -146,150 +73,109 @@ export default async function CaseStudyPage({
   }
 
   const sections = [
-    { type: "problem" as const, data: caseStudy.problem },
-    { type: "process" as const, data: caseStudy.process },
-    { type: "solution" as const, data: caseStudy.solution },
-    { type: "results" as const, data: caseStudy.results },
+    caseStudy.problem,
+    caseStudy.process,
+    caseStudy.solution,
+    caseStudy.results,
   ];
 
   return (
     <>
       <ScrollProgress />
+      <PixelLandscape scene="projects" />
 
-      <div className="mx-auto max-w-4xl px-4 py-8">
-        {/* Back Button */}
-        <div className="mb-8">
-          <Button
-            variant="ghost"
-            size="sm"
-            asChild
-            className="gap-2 text-muted-foreground hover:text-foreground"
-          >
-            <Link href="/projects">
-              <ArrowLeft className="size-4" />
-              Back to Projects
-            </Link>
-          </Button>
-        </div>
+      <article className="mx-auto max-w-3xl px-4 md:px-2">
+        <Link href="/projects" className="quiet-action mt-4">
+          <PixelIcon name="arrow" className="rotate-180" />
+          all projects
+        </Link>
 
-        {/* Hero Section */}
-        <header className="mb-12 space-y-6">
-          {/* Project Logo */}
-          {project.logo && (
-            <div className="relative aspect-video w-full overflow-hidden rounded-2xl border border-border/15">
-              <Image
-                src={project.logo}
-                alt={project.title}
-                fill
-                className="object-cover grayscale dark:grayscale-0"
-                priority
-                unoptimized
-              />
-            </div>
+        <header className="mt-4">
+          <h1 className="font-serif text-[clamp(1.9rem,7vw,2.375rem)] leading-[1.15] font-semibold tracking-[-0.02em]">
+            {project.title}
+          </h1>
+          {project.description && (
+            <p className="mt-3 text-base leading-[1.75] text-foreground/70">
+              {project.description.split("\n")[0]}
+            </p>
+          )}
+          {project.award && (
+            <p className="mt-3 flex items-center gap-2 text-[15px] font-semibold">
+              <PixelIcon name="trophy" />
+              {project.award}
+            </p>
           )}
 
-          <div className="space-y-4">
-            {/* Title */}
-            <h1 className="font-serif text-3xl font-semibold tracking-tight md:text-4xl lg:text-5xl">
-              {project.title}
-            </h1>
-
-            {/* Description */}
-            {project.description && (
-              <p className="text-lg text-foreground/70">
-                {project.description.split("\n")[0]}
-              </p>
+          <div className="mt-2 flex flex-wrap gap-x-6">
+            <Link
+              href={project.link}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="quiet-action"
+            >
+              visit live
+              <PixelIcon name="external" />
+            </Link>
+            {project.githubUrl && (
+              <Link
+                href={project.githubUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="quiet-action"
+              >
+                source code
+                <PixelIcon name="external" />
+              </Link>
             )}
-
-            {/* Metrics */}
-            {caseStudy.metrics && caseStudy.metrics.length > 0 && (
-              <div className="flex flex-wrap gap-4 pt-2">
-                {caseStudy.metrics.map((metric, i) => (
-                  <div
-                    key={i}
-                    className="rounded-xl border border-border/15 bg-foreground/[0.02] px-4 py-3 text-center"
-                  >
-                    <div className="font-mono text-2xl font-bold text-foreground">
-                      {metric.value}
-                    </div>
-                    <div className="text-xs text-foreground/50">
-                      {metric.label}
-                    </div>
-                  </div>
-                ))}
-              </div>
-            )}
-
-            {/* Tech Stack */}
-            <div className="flex flex-wrap gap-2 pt-2">
-              {project.skills.map((tech) => (
-                <span
-                  key={tech}
-                  className="rounded-full bg-foreground/5 px-3 py-1.5 text-xs font-medium text-foreground/60"
-                >
-                  {tech}
-                </span>
-              ))}
-            </div>
-
-            {/* Action Buttons */}
-            <div className="flex flex-wrap gap-3 pt-4">
-              <Button asChild className="gap-2">
-                <Link
-                  href={project.link}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <ExternalLink className="size-4" />
-                  View Live Demo
-                </Link>
-              </Button>
-              {project.githubUrl && (
-                <Button variant="outline" asChild className="gap-2">
-                  <Link
-                    href={project.githubUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    <Github className="size-4" />
-                    View Source
-                  </Link>
-                </Button>
-              )}
-            </div>
           </div>
         </header>
 
-        {/* Case Study Sections */}
-        <div className="space-y-6">
-          {sections.map((section, index) => (
-            <CaseStudySectionComponent
-              key={section.type}
-              section={section.data}
-              type={section.type}
-              index={index}
+        {project.logo && (
+          <div className="relative mt-6 aspect-video w-full overflow-hidden">
+            <Image
+              src={project.logo}
+              alt={project.title}
+              fill
+              className="object-cover object-top"
+              priority
+              unoptimized
             />
+          </div>
+        )}
+
+        {caseStudy.metrics && caseStudy.metrics.length > 0 && (
+          <dl className="mt-8 flex flex-wrap gap-x-12 gap-y-4">
+            {caseStudy.metrics.map((metric) => (
+              <div key={metric.label} className="flex flex-col-reverse">
+                <dt className="text-sm text-foreground/62">{metric.label}</dt>
+                <dd className="font-serif text-2xl font-semibold">
+                  {metric.value}
+                </dd>
+              </div>
+            ))}
+          </dl>
+        )}
+        <p className="mt-6 text-sm leading-relaxed text-foreground/62">
+          {project.skills.join(" · ")}
+        </p>
+
+        <div className="mt-12 grid gap-12">
+          {sections.map((section) => (
+            <Section key={section.title} section={section} />
           ))}
         </div>
 
-        {/* Footer CTA */}
-        <footer className="mt-12 rounded-2xl border border-border/15 bg-foreground/[0.02] p-8 text-center">
-          <h3 className="font-serif text-xl font-semibold">
-            Interested in working together?
-          </h3>
-          <p className="mt-2 text-foreground/60">
-            Let&apos;s build something amazing.
-          </p>
-          <div className="mt-6 flex flex-wrap justify-center gap-3">
-            <Button asChild>
-              <Link href="/#contact">Get in Touch</Link>
-            </Button>
-            <Button variant="outline" asChild>
-              <Link href="/projects">View More Projects</Link>
-            </Button>
-          </div>
-        </footer>
-      </div>
+        <div className="mt-14 flex flex-wrap gap-x-8">
+          <Link href="/#intro" className="quiet-action">
+            work with me
+            <PixelIcon name="arrow" />
+          </Link>
+          <Link href="/projects" className="quiet-action">
+            more projects
+            <PixelIcon name="arrow" />
+          </Link>
+        </div>
+      </article>
     </>
   );
 }

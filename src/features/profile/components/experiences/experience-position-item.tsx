@@ -46,7 +46,7 @@ export function ExperiencePositionItem({
             <div className="min-w-0 flex-1">
               <div className="flex items-start justify-between gap-3">
                 <div className="min-w-0">
-                  <h4 className="font-outfit text-base font-semibold text-foreground/90 transition-colors duration-300 group-hover/exp:text-foreground">
+                  <h4 className="font-sans text-base font-semibold text-foreground/90 transition-colors duration-300 group-hover/exp:text-foreground">
                     {position.title}
                     {position.link && (
                       <Link
@@ -91,7 +91,7 @@ export function ExperiencePositionItem({
                 )}
                 <span className="flex items-center gap-1.5 font-mono text-xs text-muted-foreground/70">
                   <span>{start}</span>
-                  <span className="text-muted-foreground/40">—</span>
+                  <span className="text-muted-foreground/40">to</span>
                   {isOngoing ? (
                     <InfinityIcon className="size-4 text-info" aria-hidden />
                   ) : (

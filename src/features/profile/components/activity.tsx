@@ -40,7 +40,7 @@ const posts: SocialPost[] = [
       platform: "linkedin",
     },
     content:
-      "🚀 JavaScript Simplified: Rest vs Spread Operator 🤔 Rest and Spread operators in JavaScript share the same ... syntax — and that's where the confusion begins for many developers! Despite having the same ... syntax, context is everything. #JavaScript #WebDevelopment #CodingTips",
+      "🚀 JavaScript Simplified: Rest vs Spread Operator 🤔 Rest and Spread operators in JavaScript share the same ... syntax, and that's where the confusion begins for many developers! Despite having the same ... syntax, context is everything. #JavaScript #WebDevelopment #CodingTips",
     date: "2024-11-15",
     url: "https://www.linkedin.com/posts/rajdeepsingh5_code-code-javascript-activity-7324734486565257217-jc6b",
   },
@@ -79,7 +79,7 @@ const posts: SocialPost[] = [
       platform: "twitter",
     },
     content:
-      "🚀 Just dropped my AI-powered Python + Streamlit projects! 🧠 Resume analysis, 📸 image classification & ➕ a fun calculator app – all in one repo! #100DaysOfCode #Python #AI #DevPortfolio #BuildInPublic",
+      "🚀 Just dropped my AI-powered Python + Streamlit projects! 🧠 Resume analysis, 📸 image classification & ➕ a fun calculator app, all in one repo! #100DaysOfCode #Python #AI #DevPortfolio #BuildInPublic",
     date: "2024-11-06",
     url: "https://x.com/rajdeeptwts/status/1920923450446586148",
   },
@@ -92,7 +92,7 @@ const posts: SocialPost[] = [
       platform: "linkedin",
     },
     content:
-      "🚀 Introducing TreeBio – a modern, customizable 'bio link' platform that puts all your important links in one beautiful, smart page! Built with Next.js, TypeScript, Tailwind CSS, Prisma (Neon PostgreSQL), Clerk for auth, and Pusher for real-time analytics. #NextJS #OpenSource #WebDevelopment",
+      "🚀 Introducing TreeBio, a modern, customizable 'bio link' platform that puts all your important links in one beautiful, smart page! Built with Next.js, TypeScript, Tailwind CSS, Prisma (Neon PostgreSQL), Clerk for auth, and Pusher for real-time analytics. #NextJS #OpenSource #WebDevelopment",
     date: "2024-11-18",
     url: "https://www.linkedin.com/posts/rajdeepsingh5_nextjs-opensource-webdevelopment-activity-7325808586549166080-8x8x",
   },

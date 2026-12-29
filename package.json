@@ -27,6 +27,7 @@
     "preview": "next build && next start -p 1729",
     "lint": "eslint .",
     "lint:fix": "eslint --fix .",
+    "test": "tsx --test \"src/**/*.test.ts\"",
     "check-types": "tsc --noEmit --pretty",
     "format:check": "prettier --check \"**/*.{ts,tsx,mdx}\" --cache",
     "format:write": "prettier --write \"**/*.{ts,tsx,mdx}\" --cache",

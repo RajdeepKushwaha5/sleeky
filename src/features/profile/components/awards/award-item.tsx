@@ -1,7 +1,7 @@
 import dayjs from "dayjs";
-import { ArrowUpRightIcon, ChevronDownIcon } from "lucide-react";
 
 import { Markdown } from "@/components/markdown";
+import { PixelIcon } from "@/components/pixel-icon";
 import {
   CollapsibleContent,
   CollapsibleTrigger,
@@ -12,19 +12,7 @@ import { cn } from "@/lib/utils";
 
 import type { Award } from "../../types/awards";
 
-const PRIZE_RANK: Record<string, string> = {
-  "1st Place": "01",
-  Winner: "01",
-  "Runner Up": "02",
-  "2nd Place": "02",
-  "3rd Place": "03",
-  Finalist: "FN",
-  Participant: "—",
-};
-
-function getPrizeCode(prize: string): string {
-  return PRIZE_RANK[prize] ?? prize.slice(0, 2).toUpperCase();
-}
+const isWin = (prize: string) => /winner|1st/i.test(prize);
 
 export function AwardItem({
   className,
@@ -37,58 +25,54 @@ export function AwardItem({
 
   return (
     <CollapsibleWithContext disabled={!canExpand} asChild>
-      <div className={cn("border-b border-foreground/[0.055]", className)}>
-        <CollapsibleTrigger
-          className="group/award flex w-full items-center gap-4 py-4 text-left select-none"
-          disabled={!canExpand}
-        >
-          {/* Prize rank label */}
-          <span className="w-6 shrink-0 font-mono text-[10px] text-foreground/25 tabular-nums">
-            {getPrizeCode(award.prize)}
-          </span>
+      <div className={className}>
+        <div className="flex items-center gap-1">
+          <CollapsibleTrigger
+            className={cn(
+              "group/award flex min-w-0 flex-1 items-center gap-3.5 py-2.5 text-left text-[15px] leading-snug short:py-1.5",
+              canExpand && "cursor-pointer"
+            )}
+            disabled={!canExpand}
+          >
+            <PixelIcon
+              name={isWin(award.prize) ? "trophy" : "medal"}
+              className="hop shrink-0"
+            />
+            <span className="min-w-0 flex-1">
+              <strong className="block font-semibold text-foreground sm:truncate">
+                {award.title}
+              </strong>
+              <span className="mt-0.5 block text-sm text-foreground/62">
+                {award.prize} ·{" "}
+                <time dateTime={dayjs(award.date).toISOString()}>
+                  {dayjs(award.date).format("MMM YYYY")}
+                </time>
+              </span>
+            </span>
+            {canExpand && (
+              <PixelIcon
+                name="chevron"
+                className="shrink-0 text-foreground/45 transition group-hover/award:text-foreground group-data-[state=open]/award:rotate-180"
+              />
+            )}
+          </CollapsibleTrigger>
 
-          {/* Main info */}
-          <div className="min-w-0 flex-1">
-            <h3 className="truncate text-[13.5px] font-medium text-foreground/80 group-hover/award:text-foreground/95">
-              {award.title}
-            </h3>
-            <div className="mt-0.5 flex flex-wrap items-center gap-x-2 font-mono text-[10px] text-foreground/30">
-              <span>{award.prize}</span>
-              <span className="text-foreground/15">·</span>
-              <time dateTime={dayjs(award.date).toISOString()}>
-                {dayjs(award.date).format("MM.YYYY")}
-              </time>
-              <span className="text-foreground/15">·</span>
-              <span>{award.grade}</span>
-            </div>
-          </div>
-
-          {/* Reference link */}
           {award.referenceLink && (
             <a
               href={award.referenceLink}
               target="_blank"
               rel="noopener"
-              onClick={(e) => e.stopPropagation()}
-              className="shrink-0 text-foreground/25 transition-colors hover:text-foreground/60"
-              aria-label="Open reference"
+              className="grid size-11 shrink-0 place-items-center text-foreground/45 transition-colors hover:text-foreground"
+              aria-label={`${award.title}: open link`}
             >
-              <ArrowUpRightIcon className="size-3.5" aria-hidden />
+              <PixelIcon name="external" />
             </a>
           )}
-
-          {/* Expand chevron */}
-          {canExpand && (
-            <ChevronDownIcon
-              className="size-3.5 shrink-0 text-foreground/20 transition-transform duration-200 group-data-[state=open]/award:rotate-180"
-              aria-hidden
-            />
-          )}
-        </CollapsibleTrigger>
+        </div>
 
         {canExpand && (
           <CollapsibleContent className="overflow-hidden duration-300 data-[state=closed]:animate-collapsible-up data-[state=open]:animate-collapsible-down">
-            <Prose className="pb-4 pl-10 text-[13px] text-foreground/50">
+            <Prose className="max-w-[38rem] pb-4 pl-[30px] text-[15px] text-foreground/66 [&_strong]:text-foreground">
               <Markdown>{award.description}</Markdown>
             </Prose>
           </CollapsibleContent>
