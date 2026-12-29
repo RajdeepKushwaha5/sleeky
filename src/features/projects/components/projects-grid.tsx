@@ -41,7 +41,7 @@ export function ProjectsGrid({ projects }: { projects: Project[] }) {
   return (
     <section>
       {/* Filter chips */}
-      <div className="mb-6 flex flex-wrap items-center gap-2">
+      <div className="mb-6 flex flex-wrap items-center gap-x-6">
         {filters.map((filter) => {
           const isActive = active === filter;
           return (
@@ -51,19 +51,14 @@ export function ProjectsGrid({ projects }: { projects: Project[] }) {
               onClick={() => setActive(filter)}
               aria-pressed={isActive}
               className={cn(
-                "inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 font-mono text-[11px] tracking-wide uppercase transition-colors duration-200",
+                "inline-flex min-h-11 cursor-pointer items-center gap-1.5 text-[15px] underline-offset-8 transition-colors",
                 isActive
-                  ? "border-foreground/80 bg-foreground text-background"
-                  : "border-border/20 bg-foreground/[0.02] text-foreground/55 hover:border-foreground/30 hover:text-foreground"
+                  ? "font-semibold text-foreground underline decoration-[#f0a42b] decoration-2"
+                  : "text-foreground/62 hover:text-foreground"
               )}
             >
-              {filter}
-              <span
-                className={cn(
-                  "text-[9px]",
-                  isActive ? "text-background/60" : "text-foreground/30"
-                )}
-              >
+              {filter === "All" ? "all" : filter}
+              <span className="text-sm font-normal text-foreground/62">
                 {counts[filter] ?? 0}
               </span>
             </button>
@@ -74,7 +69,7 @@ export function ProjectsGrid({ projects }: { projects: Project[] }) {
       {/* Grid */}
       <motion.div
         layout
-        className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3"
+        className="grid grid-cols-1 gap-x-8 gap-y-10 sm:grid-cols-2"
       >
         <AnimatePresence mode="popLayout">
           {visible.map((project, index) => (

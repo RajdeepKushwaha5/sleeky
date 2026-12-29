@@ -1,4 +1,5 @@
 import type { Post, PostMetadata } from "@/features/blog/types/post";
+import { withoutDashes, withoutDashesInTitle } from "@/lib/dashes";
 
 import { getLiveMediumPosts } from "../lib/fetch-medium";
 import type { MediumPost } from "./medium-posts";
@@ -26,8 +27,8 @@ function convertMediumPostsToPosts(mediumPosts: MediumPost[]): Post[] {
 
     return {
       metadata: {
-        title: mediumPost.title,
-        description: mediumPost.description,
+        title: withoutDashesInTitle(mediumPost.title),
+        description: withoutDashes(mediumPost.description),
         image: mediumPost.image,
         category: "medium", // Special category for Medium posts
         icon: "ExternalLink", // Use external link icon
@@ -39,7 +40,7 @@ function convertMediumPostsToPosts(mediumPosts: MediumPost[]): Post[] {
           : parseDate(mediumPost.publishedAt),
       } as PostMetadata,
       slug: createSlug(mediumPost.id), // Create URL-safe slug
-      content: mediumPost.content,
+      content: withoutDashes(mediumPost.content),
       // Add Medium-specific metadata
       mediumUrl: mediumPost.url,
       mediumTags: mediumPost.tags,

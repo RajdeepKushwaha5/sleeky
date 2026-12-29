@@ -19,7 +19,6 @@ const SECTION_IDS = [
   "awards",
   "certs",
   "book-call",
-  "contact",
 ];
 
 export function KeyboardNavigation() {

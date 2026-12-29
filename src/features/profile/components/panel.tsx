@@ -42,9 +42,19 @@ function PanelTitle({
     <Comp
       data-slot="panel-title"
       className={cn(
-        "inline-flex flex-row items-center gap-3 font-serif text-3xl font-medium tracking-normal text-foreground/92 sm:text-4xl",
+        "font-serif text-[clamp(1.9rem,7vw,2.375rem)] leading-[1.15] font-semibold tracking-[-0.02em] text-foreground",
         className
       )}
+      {...props}
+    />
+  );
+}
+
+/** One quiet line under a title, as in the intro. */
+function PanelNote({ className, ...props }: React.ComponentProps<"p">) {
+  return (
+    <p
+      className={cn("mt-1.5 text-[15px] text-foreground/62", className)}
       {...props}
     />
   );
@@ -60,4 +70,4 @@ function PanelContent({ className, ...props }: React.ComponentProps<"div">) {
   );
 }
 
-export { Panel, PanelContent, PanelHeader, PanelTitle };
+export { Panel, PanelContent, PanelHeader, PanelNote, PanelTitle };

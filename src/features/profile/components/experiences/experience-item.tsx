@@ -6,8 +6,9 @@ import Link from "next/link";
 import React from "react";
 
 import { Markdown } from "@/components/markdown";
-import { Tag } from "@/components/ui/tag";
+import { PixelIcon } from "@/components/pixel-icon";
 import { Prose } from "@/components/ui/typography";
+import { cn } from "@/lib/utils";
 
 import type { Experience } from "../../types/experiences";
 
@@ -31,91 +32,80 @@ function formatPeriod(period: { start: string; end?: string }): string {
     ];
     return `${months[parseInt(m) - 1]} '${y.slice(2)}`;
   };
-  if (!period.end) return `${fmt(period.start)} – now`;
+  if (!period.end) return `${fmt(period.start)} to now`;
   if (period.start === period.end) return fmt(period.start);
-  return `${fmt(period.start)} – ${fmt(period.end)}`;
+  return `${fmt(period.start)} to ${fmt(period.end)}`;
 }
 
-export function ExperienceItem({
-  experience,
-  dimmed,
-}: {
-  experience: Experience;
-  dimmed?: boolean;
-}) {
+export function ExperienceItem({ experience }: { experience: Experience }) {
   const [isOpen, setIsOpen] = React.useState(false);
   const position = experience.positions[0];
   if (!position) return null;
 
-  return (
-    <div
-      className={`transition-opacity duration-300 ${dimmed ? "pointer-events-none opacity-40" : ""}`}
+  const period = (
+    <span
+      className={cn(
+        "whitespace-nowrap",
+        !position.employmentPeriod.end &&
+          "text-emerald-700 dark:text-emerald-400"
+      )}
     >
+      {formatPeriod(position.employmentPeriod)}
+    </span>
+  );
+
+  return (
+    <div>
       <button
         type="button"
-        className="group -mx-2 flex w-full items-center gap-3 rounded-sm px-2 py-3.5 text-left transition-colors hover:bg-foreground/[0.018]"
+        className="group flex w-full cursor-pointer items-center gap-3.5 py-2.5 text-left short:py-2"
         onClick={() => setIsOpen((v) => !v)}
-        aria-expanded={isOpen ? "true" : "false"}
+        aria-expanded={isOpen}
       >
-        {/* Logo box */}
-        <div className="flex size-10 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-foreground/[0.08] bg-foreground/[0.025]">
+        <span className="hop flex size-8 shrink-0 items-center justify-center">
           {experience.companyLogo ? (
             <Image
               src={experience.companyLogo}
-              alt={experience.companyName}
-              width={26}
-              height={26}
+              alt=""
+              width={28}
+              height={28}
               className="object-contain"
               unoptimized
             />
           ) : (
-            <span className="size-2 rounded-full bg-foreground/20" />
+            <PixelIcon name="window" />
           )}
-        </div>
+        </span>
 
-        {/* Name + role */}
-        <div className="min-w-0 flex-1">
-          <div className="flex items-center gap-2">
-            <span className="text-[15px] leading-snug font-medium text-foreground/90">
-              {experience.companyName}
-            </span>
-            {experience.isCurrentEmployer && (
-              <span className="relative flex size-2 shrink-0">
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-info opacity-50" />
-                <span className="relative inline-flex size-2 rounded-full bg-info" />
-              </span>
-            )}
-          </div>
-          <span className="mt-0.5 block truncate font-mono text-[11px] text-foreground/38">
+        <span className="min-w-0 flex-1 text-[15px] leading-snug">
+          <strong className="font-semibold text-foreground">
+            {experience.companyName}
+          </strong>
+          <span className="mt-0.5 block text-sm text-foreground/62">
             {position.title}
+            <span className="max-[479px]:block sm:hidden">
+              <span className="max-[479px]:hidden"> · </span>
+              {period}
+            </span>
           </span>
-        </div>
+        </span>
 
-        {/* Right metadata */}
-        <div className="hidden shrink-0 flex-col items-end gap-0.5 sm:flex">
-          <span className="font-mono text-[11px] text-foreground/32">
-            {formatPeriod(position.employmentPeriod)}
-          </span>
+        <span className="hidden shrink-0 text-right text-sm leading-snug text-foreground/62 sm:block">
+          {period}
           {position.employmentType && (
-            <span className="font-mono text-[10px] text-foreground/22">
-              {position.employmentType}
+            <span className="mt-0.5 block">
+              {position.employmentType.toLowerCase()}
             </span>
           )}
-        </div>
+        </span>
 
-        {/* Chevron */}
-        {position.description && (
-          <svg
-            viewBox="0 0 10 6"
-            className={`size-2.5 shrink-0 text-foreground/20 transition-transform duration-200 ${isOpen ? "rotate-180" : ""}`}
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="1.5"
-            aria-hidden
-          >
-            <path d="M1 1l4 4 4-4" />
-          </svg>
-        )}
+        <PixelIcon
+          name="chevron"
+          className={cn(
+            "shrink-0 text-foreground/45 transition group-hover:text-foreground",
+            isOpen && "rotate-180"
+          )}
+        />
       </button>
 
       {/* Expandable details */}
@@ -128,32 +118,29 @@ export function ExperienceItem({
             transition={{ duration: 0.22, ease: [0.4, 0, 0.2, 1] }}
             className="overflow-hidden"
           >
-            <div className="pb-5 pl-[40px] sm:pl-[52px]">
+            <div className="max-w-[38rem] pt-1 pb-5 pl-[46px]">
               {position.link && (
                 <Link
                   href={position.link.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="mb-3 inline-block font-mono text-xs text-info/80 underline underline-offset-4 transition-colors hover:text-info"
+                  className="mb-3 inline-flex items-center gap-2 text-sm text-foreground underline decoration-foreground/30 underline-offset-4 hover:decoration-foreground"
                 >
-                  {position.link.label} ↗
+                  {position.link.label}
+                  <PixelIcon name="external" />
                 </Link>
               )}
 
               {position.description && (
-                <Prose className="text-[13px] leading-relaxed [&_p]:text-foreground/60 [&_strong]:text-foreground/80">
+                <Prose className="text-[15px] leading-relaxed text-foreground/66 [&_strong]:text-foreground">
                   <Markdown>{position.description}</Markdown>
                 </Prose>
               )}
 
               {position.skills && position.skills.length > 0 && (
-                <ul className="mt-3 flex flex-wrap gap-1.5">
-                  {position.skills.map((skill, i) => (
-                    <li key={i}>
-                      <Tag>{skill}</Tag>
-                    </li>
-                  ))}
-                </ul>
+                <p className="mt-3 text-sm text-foreground/62">
+                  {position.skills.join(" · ")}
+                </p>
               )}
             </div>
           </motion.div>

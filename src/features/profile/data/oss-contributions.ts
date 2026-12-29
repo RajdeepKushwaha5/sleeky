@@ -1,4 +1,5 @@
 import { GITHUB_USERNAME } from "@/config/site";
+import { withoutDashesInTitle } from "@/lib/dashes";
 
 import type { OSSContribution } from "../types/oss-contributions";
 
@@ -52,7 +53,7 @@ export async function getLatestMergedPRs(): Promise<OSSContribution[]> {
 
       return {
         id: String(item.id),
-        title: item.title,
+        title: withoutDashesInTitle(item.title),
         organization: org,
         url: item.html_url,
         year: new Date(item.created_at).getFullYear(),

@@ -5,7 +5,7 @@ import dayjs from "dayjs";
 import { CollapsibleList } from "@/components/collapsible-list";
 
 import { AWARDS } from "../../data/awards";
-import { Panel, PanelHeader, PanelTitle } from "../panel";
+import { Panel, PanelHeader, PanelNote, PanelTitle } from "../panel";
 import { AwardItem } from "./award-item";
 
 const SORTED_AWARDS = [...AWARDS].sort((a, b) => {
@@ -16,12 +16,13 @@ export function Awards() {
   return (
     <Panel id="awards">
       <PanelHeader>
-        <PanelTitle>Honors & Awards</PanelTitle>
+        <PanelTitle>Awards</PanelTitle>
+        <PanelNote>prizes from eleven hackathons</PanelNote>
       </PanelHeader>
 
       <CollapsibleList
         items={SORTED_AWARDS}
-        max={8}
+        max={6}
         keyExtractor={(item) => item.id}
         renderItem={(item) => <AwardItem award={item} />}
       />

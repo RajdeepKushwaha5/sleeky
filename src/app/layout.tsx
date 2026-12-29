@@ -82,14 +82,17 @@ const darkModeScript = String.raw`
   } catch (_) {}
 `;
 
+// Social platforms cache previews by URL: bump `v` whenever the image changes.
+const SHARE_IMAGE_URL = "/opengraph-image?v=5";
+
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_INFO.url),
   alternates: {
     canonical: SITE_INFO.url,
   },
   title: {
-    template: `%s – ${SITE_INFO.name}`,
-    default: `${USER.displayName} – ${USER.jobTitle}`,
+    template: `%s · ${SITE_INFO.tabTitle}`,
+    default: SITE_INFO.tabTitle,
   },
   description: SITE_INFO.description,
   keywords: SITE_INFO.keywords,
@@ -101,7 +104,7 @@ export const metadata: Metadata = {
   ],
   creator: "RajdeepKushwaha5",
   openGraph: {
-    title: `${USER.displayName} – ${USER.jobTitle}`,
+    title: `${USER.displayName} · ${USER.jobTitle}`,
     description: SITE_INFO.description,
     siteName: SITE_INFO.name,
     url: SITE_INFO.url,
@@ -109,10 +112,10 @@ export const metadata: Metadata = {
     locale: "en_US",
     images: [
       {
-        url: "/opengraph-image",
+        url: SHARE_IMAGE_URL,
         width: 1200,
         height: 630,
-        alt: `${USER.displayName} – ${USER.jobTitle}`,
+        alt: `${USER.displayName} · ${USER.jobTitle}`,
         type: "image/png",
       },
     ],
@@ -121,31 +124,31 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     site: "@rajdeepstwt",
     creator: "@rajdeepstwt",
-    title: `${USER.displayName} – ${USER.jobTitle}`,
+    title: `${USER.displayName} · ${USER.jobTitle}`,
     description: SITE_INFO.description,
     images: [
       {
-        url: "/opengraph-image",
+        url: SHARE_IMAGE_URL,
         width: 1200,
         height: 630,
-        alt: `${USER.displayName} – ${USER.jobTitle}`,
+        alt: `${USER.displayName} · ${USER.jobTitle}`,
       },
     ],
   },
   icons: {
     icon: [
       {
-        url: "/favicon.ico",
+        url: "/favicon.ico?v=2",
         type: "image/x-icon",
       },
       {
-        url: "/icon.png",
+        url: "/icon.png?v=2",
         type: "image/png",
         sizes: "512x512",
       },
     ],
     apple: {
-      url: "/icon.png",
+      url: "/apple-touch-icon.png",
       type: "image/png",
       sizes: "180x180",
     },

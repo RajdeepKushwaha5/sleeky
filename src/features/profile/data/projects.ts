@@ -2,8 +2,42 @@ import type { Project } from "../types/projects";
 
 export const PROJECTS: Project[] = [
   {
+    id: "sadak",
+    title: "SADAK: Speaking Game for Indian Languages",
+    period: {
+      start: "2026-09-06",
+    },
+    link: "https://sadak-virid.vercel.app",
+    githubUrl: "https://github.com/RajdeepKushwaha5/sadak",
+    award: "Hackathon Winner",
+    skills: ["Next.js", "three.js", "TypeScript", "Sarvam AI", "Supabase"],
+    description: `3rd place at the Nerdy AI Hackathon Challenge. A speaking game for people moving to an Indian city who know a few words but struggle with everyday conversations.
+- Ten cities, ten languages, each with its own streets, characters, and lessons
+- Finish unscripted errands by speaking: agree on a fare, place an order, get a ticket
+- The game checks whether the errand's outcome actually happened
+- A per-phrase FSRS schedule sends you back to the character who taught it, to recall it from memory`,
+    logo: "/images/projects/sadak.jpg",
+  },
+  {
+    id: "pondr",
+    title: "Pondr: Think Before You Pay",
+    period: {
+      start: "2026-11-09",
+    },
+    link: "https://devpost.com/software/pondr-think-before-you-pay",
+    githubUrl: "https://github.com/RajdeepKushwaha5/Pondr",
+    award: "Hackathon Winner",
+    skills: ["Node.js", "PayPal API", "LLM Agents", "Channel3", "Telegram Bot"],
+    description: `Winner of Best Use of Channel3 at the PayPal AI Hackathon. A companion that knows what you are saving for, and turns a checkout impulse into a deliberate choice.
+- Shows what a purchase means for your goal before you pay
+- Put the amount toward your goal, buy it anyway, or wait for a purchase that fits your rules
+- An agent watches prices and prepares the order, but can never pay without your approval
+- Works in chat, on Telegram, and through a prototype Chrome extension`,
+    logo: "/images/projects/pondr.jpg",
+  },
+  {
     id: "classroom-memory",
-    title: "Classroom Memory – Graph-Native Learning System",
+    title: "Classroom Memory: Graph-Native Learning System",
     period: {
       start: "2026-07-15",
     },
@@ -28,7 +62,7 @@ export const PROJECTS: Project[] = [
   },
   {
     id: "treebio",
-    title: "TreeBio – Modern Bio-Link Platform",
+    title: "TreeBio: Modern Bio-Link Platform",
     period: {
       start: "2025-09-03",
     },
@@ -53,7 +87,7 @@ export const PROJECTS: Project[] = [
   },
   {
     id: "metaflow",
-    title: "MetaFlow – AI Control Plane for OpenMetadata",
+    title: "MetaFlow: AI Control Plane for OpenMetadata",
     period: {
       start: "2025-12-05",
     },
@@ -78,7 +112,7 @@ export const PROJECTS: Project[] = [
   },
   {
     id: "dragonbrain",
-    title: "DragonBrain – Neural Net Explorer",
+    title: "DragonBrain: Neural Net Explorer",
     period: {
       start: "2026-02-10",
     },
@@ -93,7 +127,7 @@ export const PROJECTS: Project[] = [
       "WebAssembly",
       "AI/ML",
     ],
-    description: `Interactive, browser-based explorer that compares the Baby Dragon Hatchling (BDH) post-transformer architecture against a GPT baseline in real time — all inference runs client-side via WebAssembly.
+    description: `Interactive, browser-based explorer that compares the Baby Dragon Hatchling (BDH) post-transformer architecture against a GPT baseline in real time. All inference runs client-side via WebAssembly.
 - Side-by-side sparse activation panels (BDH ~5-15% vs GPT ~97-100%)
 - Force-directed D3.js graph of emergent internal wiring
 - Hebbian memory co-activation heatmap
@@ -103,7 +137,7 @@ export const PROJECTS: Project[] = [
   },
   {
     id: "redline",
-    title: "Redline – AI Policy Governance",
+    title: "Redline: AI Policy Governance",
     period: {
       start: "2026-01-15",
     },
@@ -128,7 +162,7 @@ export const PROJECTS: Project[] = [
   },
   {
     id: "stepwise",
-    title: "StepWise – Wolfram-Verified Math Tutor",
+    title: "StepWise: Wolfram-Verified Math Tutor",
     period: {
       start: "2025-11-20",
     },
@@ -143,7 +177,7 @@ export const PROJECTS: Project[] = [
       "Google Gemini",
       "KaTeX",
     ],
-    description: `An AI math tutor that verifies every computation with Wolfram Language instead of trusting the LLM — separating deterministic computation from explanation to eliminate confident, subtly-wrong answers.
+    description: `An AI math tutor that verifies every computation with Wolfram Language instead of trusting the LLM, separating deterministic computation from explanation to eliminate confident, subtly-wrong answers.
 - Wolfram-verified answers with side-by-side AI-alone comparison
 - On-demand worked steps for derivatives and integrals
 - Multilingual explanations (English, Hindi, Bengali, Tamil, and more)
@@ -153,7 +187,7 @@ export const PROJECTS: Project[] = [
   },
   {
     id: "llms-from-scratch",
-    title: "LLMs from Scratch – GPT Implementation",
+    title: "LLMs from Scratch: GPT Implementation",
     period: {
       start: "2025-11-01",
     },
@@ -167,7 +201,7 @@ export const PROJECTS: Project[] = [
       "Transformers",
       "AI/ML",
     ],
-    description: `A step-by-step, from-scratch implementation of GPT-like language models in PyTorch — covering tokenization, attention, the transformer architecture, pretraining, and finetuning.
+    description: `A step-by-step, from-scratch implementation of GPT-like language models in PyTorch, covering tokenization, attention, the transformer architecture, pretraining, and finetuning.
 - Full transformer build: tokenization, attention, text generation
 - Pretraining plus classification and instruction finetuning
 - Modern architectures implemented from scratch (Llama 3.2, Qwen3, Gemma 3)
@@ -177,7 +211,7 @@ export const PROJECTS: Project[] = [
   },
   {
     id: "upcode",
-    title: "UPCODE – Collaborative Coding Platform",
+    title: "UPCODE: Collaborative Coding Platform",
     period: {
       start: "2025-08-08",
     },
@@ -203,7 +237,7 @@ export const PROJECTS: Project[] = [
   },
   {
     id: "bharatos",
-    title: "BharatOS – Indian Desktop Experience",
+    title: "BharatOS: Indian Desktop Experience",
     period: {
       start: "2025-10-15",
     },
@@ -226,7 +260,7 @@ export const PROJECTS: Project[] = [
   },
   {
     id: "existio",
-    title: "Exist.io – Life Tracking Dashboard",
+    title: "Exist.io: Life Tracking Dashboard",
     period: {
       start: "2025-10-09",
     },
@@ -249,7 +283,7 @@ export const PROJECTS: Project[] = [
   },
   {
     id: "devfolio",
-    title: "DevFolio – Developer Portfolio Showcase",
+    title: "DevFolio: Developer Portfolio Showcase",
     period: {
       start: "2025-10-21",
     },
@@ -272,7 +306,7 @@ export const PROJECTS: Project[] = [
   },
   {
     id: "strike",
-    title: "Strike – Task Management",
+    title: "Strike: Task Management",
     period: {
       start: "2025-10-07",
     },
@@ -295,7 +329,7 @@ export const PROJECTS: Project[] = [
   },
   {
     id: "agentverse",
-    title: "AgentVerse – Autonomous AI Agents",
+    title: "AgentVerse: Autonomous AI Agents",
     period: {
       start: "2025-07-18",
     },
@@ -318,7 +352,7 @@ export const PROJECTS: Project[] = [
   },
   {
     id: "gotiny",
-    title: "GoTiny – URL Shortener",
+    title: "GoTiny: URL Shortener",
     period: {
       start: "2025-08-17",
     },
@@ -341,7 +375,7 @@ export const PROJECTS: Project[] = [
   },
   {
     id: "todocli",
-    title: "TodoCLI – Terminal Task Manager",
+    title: "TodoCLI: Terminal Task Manager",
     period: {
       start: "2025-10-02",
     },
@@ -379,7 +413,7 @@ export const PROJECTS: Project[] = [
   },
   {
     id: "gitsensei",
-    title: "GitSensei – Git Workflow Assistant",
+    title: "GitSensei: Git Workflow Assistant",
     period: {
       start: "2025-09-23",
     },
@@ -402,7 +436,7 @@ export const PROJECTS: Project[] = [
   },
   {
     id: "ai-agent",
-    title: "AI Agent – Custom AI Assistant",
+    title: "AI Agent: Custom AI Assistant",
     period: {
       start: "2025-09-06",
     },
@@ -424,7 +458,7 @@ export const PROJECTS: Project[] = [
   },
   {
     id: "algorude",
-    title: "AlgoRude – Snarky DSA Tutor",
+    title: "AlgoRude: Snarky DSA Tutor",
     period: {
       start: "2025-07-15",
     },

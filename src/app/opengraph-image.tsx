@@ -1,170 +1,102 @@
-import { ImageResponse } from "next/og";
+import { readFile } from "node:fs/promises";
+import { join } from "node:path";
 
-import { SITE_INFO } from "@/config/site";
+import { ImageResponse } from "next/og";
+import sharp from "sharp";
+
+import { createPalette } from "@/features/landscape/lib/palette";
+import { createLandscape } from "@/features/landscape/lib/renderer";
 import { USER } from "@/features/profile/data/user";
 
-export const runtime = "edge";
-
-export const alt = `${USER.displayName} – ${USER.jobTitle}`;
+export const alt = `${USER.displayName} · ${USER.jobTitle}`;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
+/** Chunkier than on the site, so the art survives chat-sized thumbnails. */
+const CELL = 5;
+const ART_ROWS = 84;
+const ROWS_BELOW_HORIZON = 24;
+/** Moment of the opening scene at which the kites are well spread out. */
+const SCENE_TIME = 2;
+
+async function renderArt() {
+  const columns = size.width / CELL;
+  const palette = createPalette("dark");
+  const cells = createLandscape(
+    columns,
+    ART_ROWS,
+    ART_ROWS - ROWS_BELOW_HORIZON
+  ).render(0, SCENE_TIME);
+  const pixels = Uint32Array.from(cells, (ink) => palette[ink]);
+
+  const png = await sharp(Buffer.from(pixels.buffer), {
+    raw: { width: columns, height: ART_ROWS, channels: 4 },
+  })
+    .resize(size.width, ART_ROWS * CELL, { kernel: "nearest" })
+    .png()
+    .toBuffer();
+  return `data:image/png;base64,${png.toString("base64")}`;
+}
+
+const readFont = (file: string) =>
+  readFile(join(process.cwd(), "src/assets/fonts", file));
+
 export default async function Image() {
+  const [art, heading, mono] = await Promise.all([
+    renderArt(),
+    readFont("Fraunces-SemiBold.ttf"),
+    readFont("IBMPlexMono-Medium.ttf"),
+  ]);
+
   return new ImageResponse(
     <div
       style={{
-        width: "1200px",
-        height: "630px",
+        width: "100%",
+        height: "100%",
         display: "flex",
         flexDirection: "column",
-        background: "#09090b",
-        position: "relative",
-        overflow: "hidden",
-        fontFamily: "sans-serif",
+        padding: "52px 64px",
+        background: "#000000",
+        color: "#f1f1f3",
+        fontFamily: "Plex",
       }}
     >
-      {/* Ambient corner glows */}
-      <div
-        style={{
-          position: "absolute",
-          top: 0,
-          left: 0,
-          width: "500px",
-          height: "400px",
-          background:
-            "radial-gradient(ellipse at 0% 0%, rgba(99,102,241,0.18) 0%, transparent 70%)",
-        }}
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src={art}
+        width={size.width}
+        height={ART_ROWS * CELL}
+        style={{ position: "absolute", left: 0, bottom: 0 }}
+        alt=""
       />
-      <div
-        style={{
-          position: "absolute",
-          bottom: 0,
-          right: 0,
-          width: "500px",
-          height: "400px",
-          background:
-            "radial-gradient(ellipse at 100% 100%, rgba(52,211,153,0.14) 0%, transparent 70%)",
-        }}
-      />
-
-      {/* Border frame */}
-      <div
-        style={{
-          position: "absolute",
-          inset: "28px",
-          border: "1px solid rgba(255,255,255,0.07)",
-          borderRadius: "20px",
-          display: "flex",
-        }}
-      />
-
-      {/* Main content */}
       <div
         style={{
           display: "flex",
-          flexDirection: "column",
-          justifyContent: "space-between",
-          height: "100%",
-          padding: "70px 80px",
+          fontFamily: "Fraunces",
+          fontSize: 124,
+          lineHeight: 1,
+          letterSpacing: "-0.02em",
         }}
       >
-        {/* Top row: URL */}
-        <div
-          style={{
-            display: "flex",
-            alignItems: "center",
-            gap: "10px",
-          }}
-        >
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src={`${SITE_INFO.url}/icon.png`}
-            width={32}
-            height={32}
-            style={{ borderRadius: "50%" }}
-            alt="avatar"
-          />
-          <span
-            style={{
-              fontSize: "15px",
-              color: "rgba(255,255,255,0.35)",
-              letterSpacing: "0.08em",
-              fontFamily: "monospace",
-            }}
-          >
-            {SITE_INFO.url.replace("https://", "")}
-          </span>
-        </div>
-
-        {/* Center: name + title */}
-        <div style={{ display: "flex", flexDirection: "column", gap: "16px" }}>
-          {/* Phonetics row */}
-          <div
-            style={{
-              display: "flex",
-              alignItems: "center",
-              gap: "12px",
-              fontSize: "14px",
-              color: "rgba(255,255,255,0.22)",
-              fontFamily: "monospace",
-              letterSpacing: "0.04em",
-            }}
-          >
-            <span style={{ fontStyle: "italic" }}>/rɑːdʒdiːp sɪŋ/</span>
-            <span>•</span>
-            <span>noun</span>
-            <span>•</span>
-            <span>Full Stack Developer</span>
-          </div>
-
-          {/* Name */}
-          <div
-            style={{
-              fontSize: "72px",
-              fontWeight: 700,
-              color: "#ffffff",
-              letterSpacing: "-0.03em",
-              lineHeight: 1,
-            }}
-          >
-            {USER.displayName}
-          </div>
-
-          {/* Job title */}
-          <div
-            style={{
-              fontSize: "22px",
-              color: "rgba(255,255,255,0.45)",
-              fontWeight: 400,
-              letterSpacing: "0.01em",
-              lineHeight: 1.4,
-            }}
-          >
-            {USER.jobTitle}
-          </div>
-        </div>
-
-        {/* Bottom row: tech tags */}
-        <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
-          {["React", "Next.js", "TypeScript", "LLMs", "AI"].map((tag) => (
-            <div
-              key={tag}
-              style={{
-                padding: "6px 14px",
-                border: "1px solid rgba(255,255,255,0.12)",
-                borderRadius: "999px",
-                fontSize: "13px",
-                color: "rgba(255,255,255,0.45)",
-                fontFamily: "monospace",
-                letterSpacing: "0.06em",
-              }}
-            >
-              {tag}
-            </div>
-          ))}
-        </div>
+        {USER.displayName}
+      </div>
+      <div
+        style={{
+          display: "flex",
+          marginTop: 26,
+          fontSize: 27,
+          color: "#c4c4ca",
+        }}
+      >
+        {USER.jobTitle}
       </div>
     </div>,
-    { ...size }
+    {
+      ...size,
+      fonts: [
+        { name: "Fraunces", data: heading, weight: 600 },
+        { name: "Plex", data: mono, weight: 500 },
+      ],
+    }
   );
 }

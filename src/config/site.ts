@@ -3,6 +3,8 @@ import type { NavItem } from "@/types/nav";
 
 export const SITE_INFO = {
   name: USER.displayName,
+  /** What browser tabs show. */
+  tabTitle: "rjdp verse",
   url: process.env.APP_URL || "https://rajdeep-singh.vercel.app",
   ogImage: USER.ogImage,
   description: `${USER.displayName} - ${USER.jobTitle}. Building modern web applications and AI-powered tools with React, Next.js, Node.js, and LLMs. Based in ${USER.address}.`,
@@ -61,7 +63,7 @@ export const MAIN_NAV: NavItem[] = [
   },
   {
     title: "Contact Me",
-    href: "/#contact",
+    href: "/#intro",
   },
   {
     title: "Resume",
