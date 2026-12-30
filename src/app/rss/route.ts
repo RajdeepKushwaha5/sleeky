@@ -2,6 +2,7 @@ import dayjs from "dayjs";
 
 import { SITE_INFO } from "@/config/site";
 import { getAllPosts } from "@/features/blog/data/posts";
+import { escapeXml } from "@/lib/escape-xml";
 
 export const revalidate = 3600;
 
@@ -12,10 +13,10 @@ export async function GET() {
     .map(
       (post) =>
         `<item>
-          <title>${post.metadata.title}</title>
+          <title>${escapeXml(post.metadata.title)}</title>
           <link>${SITE_INFO.url}/blog/${post.slug}</link>
-          <description>${post.metadata.description || ""}</description>
-          <pubDate>${dayjs(post.metadata.createdAt).toISOString()}</pubDate>
+          <description>${escapeXml(post.metadata.description || "")}</description>
+          <pubDate>${dayjs(post.metadata.createdAt).toDate().toUTCString()}</pubDate>
         </item>`
     )
     .join("\n");
@@ -23,9 +24,9 @@ export async function GET() {
   const rssFeed = `<?xml version="1.0" encoding="UTF-8" ?>
   <rss version="2.0">
     <channel>
-      <title>Blog | ${SITE_INFO.name}</title>
+      <title>Blog | ${escapeXml(SITE_INFO.name)}</title>
       <link>${SITE_INFO.url}</link>
-      <description>${SITE_INFO.description}</description>
+      <description>${escapeXml(SITE_INFO.description)}</description>
       ${itemsXml}
     </channel>
   </rss>`;

@@ -65,9 +65,10 @@ export function GitHubContributionGraph({
 
       <ContributionGraphFooter className="mt-3 px-2">
         <ContributionGraphTotalCount>
-          {({ totalCount, year }) => (
+          {({ totalCount }) => (
             <p className="font-mono text-[10px] text-foreground/35">
-              {totalCount.toLocaleString("en")} contributions in {year} on{" "}
+              {totalCount.toLocaleString("en")} contributions in the last year
+              on{" "}
               <a
                 className="text-foreground/55 underline-offset-3 hover:underline"
                 href={`https://github.com/${GITHUB_USERNAME}`}

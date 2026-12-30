@@ -31,7 +31,15 @@ export function PostItem({
       )}
     >
       {post.metadata.image && !compact && (
-        <div className="relative overflow-hidden select-none">
+        <div className="relative overflow-hidden grayscale transition duration-500 select-none group-hover/post:grayscale-0 dark:grayscale-0">
+          {/* Covers come in many shapes: show each whole, over a soft copy. */}
+          <Image
+            src={post.metadata.image}
+            alt=""
+            fill
+            unoptimized
+            className="scale-125 object-cover blur-xl"
+          />
           <Image
             src={post.metadata.image}
             alt={post.metadata.title}
@@ -40,7 +48,7 @@ export function PostItem({
             quality={100}
             priority={shouldPreloadImage}
             unoptimized
-            className="aspect-[1200/630] w-full object-cover grayscale transition duration-500 group-hover/post:scale-[1.02] group-hover/post:grayscale-0 dark:grayscale-0"
+            className="relative aspect-[1200/630] w-full object-contain transition-transform duration-500 group-hover/post:scale-[1.02]"
           />
         </div>
       )}
