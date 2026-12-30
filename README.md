@@ -166,7 +166,7 @@ TELEGRAM_CHAT_ID=your_chat_id
 | `UPSTASH_REDIS_REST_URL` / `_TOKEN`                | Visitor counter & API rate limiting        |
 | `TELEGRAM_BOT_TOKEN` / `TELEGRAM_CHAT_ID`          | Contact form delivery                      |
 
-> A helper script is available to mint a Spotify refresh token: `node scripts/get-spotify-token.js`.
+> A helper script is available to mint a Spotify refresh token: `node --env-file=.env.local scripts/get-spotify-token.js`.
 
 ---
 
