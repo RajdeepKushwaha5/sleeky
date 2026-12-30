@@ -1,57 +1,64 @@
-import {
-  IBM_Plex_Mono as FontMono,
-  Inter as FontSans,
-  Outfit as FontOutfit,
-  Playfair_Display as FontSerif,
-  Space_Grotesk as FontSpaceGrotesk,
-  Syne as FontSyne,
-} from "next/font/google";
+import localFont from "next/font/local";
 
-export const fontSans = FontSans({
-  weight: ["400", "500", "600"],
+// Bundled rather than fetched from Google, whose replies can break a build.
+export const fontSans = localFont({
+  src: "../assets/fonts/Inter-Variable.woff2",
+  weight: "400 600",
   display: "swap",
-  subsets: ["latin"],
   variable: "--font-sans",
   preload: true,
 });
 
-export const fontSyne = FontSyne({
-  weight: ["400", "500", "600", "700", "800"],
+export const fontSyne = localFont({
+  src: "../assets/fonts/Syne-Variable.woff2",
+  weight: "400 800",
   display: "swap",
-  subsets: ["latin"],
   variable: "--font-syne",
   preload: false,
 });
 
-export const fontOutfit = FontOutfit({
-  weight: ["300", "400", "500", "600", "700"],
+export const fontOutfit = localFont({
+  src: "../assets/fonts/Outfit-Variable.woff2",
+  weight: "300 700",
   display: "swap",
-  subsets: ["latin"],
   variable: "--font-outfit",
   preload: false,
 });
 
-export const fontSerif = FontSerif({
-  weight: ["400", "500", "600", "700"],
-  style: ["normal", "italic"],
+export const fontSerif = localFont({
+  src: [
+    {
+      path: "../assets/fonts/PlayfairDisplay-Variable.woff2",
+      weight: "400 700",
+      style: "normal",
+    },
+    {
+      path: "../assets/fonts/PlayfairDisplay-Variable-Italic.woff2",
+      weight: "400 700",
+      style: "italic",
+    },
+  ],
   display: "swap",
-  subsets: ["latin"],
   variable: "--font-serif",
+  adjustFontFallback: "Times New Roman",
   preload: false,
 });
 
-export const fontMono = FontMono({
-  weight: ["400", "500", "600"],
+export const fontMono = localFont({
+  src: [
+    { path: "../assets/fonts/IBMPlexMono-400.woff2", weight: "400" },
+    { path: "../assets/fonts/IBMPlexMono-500.woff2", weight: "500" },
+    { path: "../assets/fonts/IBMPlexMono-600.woff2", weight: "600" },
+  ],
   display: "swap",
-  subsets: ["latin"],
   variable: "--font-mono",
   preload: false,
 });
 
-export const fontSpaceGrotesk = FontSpaceGrotesk({
-  weight: ["300", "400", "500", "600", "700"],
+export const fontSpaceGrotesk = localFont({
+  src: "../assets/fonts/SpaceGrotesk-Variable.woff2",
+  weight: "300 700",
   display: "swap",
-  subsets: ["latin"],
   variable: "--font-space-grotesk",
   preload: false,
 });
