@@ -1,4 +1,5 @@
 import type { TOCItemType } from "fumadocs-core/toc";
+import { TextIcon } from "lucide-react";
 
 import type { Collapsible } from "@/components/ui/collapsible";
 import {
@@ -23,10 +24,11 @@ export function InlineTOC({
 
   return (
     <CollapsibleWithContext
-      className={cn("not-prose font-sans", className)}
+      className={cn("not-prose rounded-lg bg-code font-sans", className)}
       {...props}
     >
-      <CollapsibleTrigger className="group/toc inline-flex w-full items-center gap-2 py-2.5 text-[15px] font-semibold [&_svg]:size-4">
+      <CollapsibleTrigger className="group/toc inline-flex w-full items-center gap-2 py-2.5 pr-2 pl-4 text-sm font-medium [&_svg]:size-4">
+        <TextIcon className="-translate-x-0.5" />
         {children ?? "On this page"}
         <div className="ml-auto shrink-0 text-muted-foreground" aria-hidden>
           <CollapsibleChevronsIcon />
@@ -34,7 +36,7 @@ export function InlineTOC({
       </CollapsibleTrigger>
 
       <CollapsibleContent className="overflow-hidden duration-300 data-[state=closed]:animate-collapsible-fade-up data-[state=open]:animate-collapsible-fade-down">
-        <ul className="flex flex-col pb-2 text-[15px] text-muted-foreground">
+        <ul className="flex flex-col px-4 pb-2 text-sm text-muted-foreground">
           {items.map((item) => (
             <li
               key={item.url}

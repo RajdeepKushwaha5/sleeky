@@ -72,7 +72,7 @@ export function Library() {
       </PanelHeader>
 
       <PanelContent>
-        <div className="grid gap-x-8 gap-y-6 sm:grid-cols-2 short:gap-y-3">
+        <div className="flex flex-col gap-8">
           {LIBRARY.map((cat) => {
             const visible = expanded
               ? cat.books
@@ -82,12 +82,12 @@ export function Library() {
             return (
               <div key={cat.label}>
                 {/* Category label */}
-                <p className="mb-4 font-mono text-[10px] font-semibold tracking-[0.14em] text-muted-foreground/50 uppercase short:mb-2">
+                <p className="mb-4 font-mono text-[10px] font-semibold tracking-[0.14em] text-muted-foreground/50 uppercase">
                   {cat.label}
                 </p>
 
                 {/* Books grid */}
-                <div className="flex flex-col gap-3 short:gap-1.5">
+                <div className="grid grid-cols-1 gap-x-8 gap-y-4 sm:grid-cols-2">
                   {visible.map((book) => (
                     <div key={book.title} className="flex flex-col gap-0.5">
                       <p className="text-sm leading-snug font-medium text-foreground/85">
@@ -102,7 +102,7 @@ export function Library() {
 
                 {/* Hidden count hint */}
                 {!expanded && hiddenCount > 0 && (
-                  <p className="mt-2 text-xs text-muted-foreground/30 short:hidden">
+                  <p className="mt-2 text-xs text-muted-foreground/30">
                     +{hiddenCount} more
                   </p>
                 )}
@@ -111,13 +111,13 @@ export function Library() {
           })}
 
           {expanded && (
-            <p className="font-serif text-xs text-muted-foreground italic sm:col-span-2">
-              *and many more, these are just some of my best reads
+            <p className="font-serif text-xs text-muted-foreground/35 italic">
+              *and many more — these are just some of my best reads
             </p>
           )}
 
           {/* Toggle button */}
-          <div className="flex items-center justify-center sm:col-span-2">
+          <div className="flex items-center justify-center py-2">
             <button
               type="button"
               data-direction="down"

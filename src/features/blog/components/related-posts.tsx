@@ -1,6 +1,5 @@
 import Link from "next/link";
 
-import { PixelIcon } from "@/components/pixel-icon";
 import type { Post } from "@/features/blog/types/post";
 
 import { PostItem } from "./post-item";
@@ -52,12 +51,14 @@ export function RelatedPosts({
   }
 
   return (
-    <section className="not-prose mt-14">
+    <section className="not-prose mt-12 border-t border-edge pt-8">
       <div className="mb-6 flex items-center justify-between">
-        <h2 className="font-serif text-2xl font-semibold">Keep reading</h2>
-        <Link href="/blog" className="quiet-action">
-          all posts
-          <PixelIcon name="arrow" />
+        <h2 className="text-xl font-semibold">Related Posts</h2>
+        <Link
+          href="/blog"
+          className="text-sm text-muted-foreground transition-colors hover:text-foreground"
+        >
+          View all posts →
         </Link>
       </div>
 

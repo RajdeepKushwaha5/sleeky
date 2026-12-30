@@ -1,12 +1,11 @@
-import dayjs from "dayjs";
+import { ArrowRight } from "lucide-react";
 import Link from "next/link";
+import React from "react";
 
-import { PixelIcon } from "@/components/pixel-icon";
+import { PostItem } from "@/features/blog/components/post-item";
 import { getAllPosts } from "@/features/blog/data/posts";
 
-import { Panel, PanelHeader, PanelNote, PanelTitle } from "./panel";
-
-const VISIBLE_POSTS = 7;
+import { Panel, PanelHeader, PanelTitle } from "./panel";
 
 export async function Blog() {
   const allPosts = await getAllPosts();
@@ -14,35 +13,23 @@ export async function Blog() {
   return (
     <Panel id="blog">
       <PanelHeader>
-        <PanelTitle>Writing</PanelTitle>
-        <PanelNote>what I learned while building</PanelNote>
+        <PanelTitle>Blog</PanelTitle>
       </PanelHeader>
 
-      <ul>
-        {allPosts.slice(0, VISIBLE_POSTS).map(({ slug, metadata }) => (
-          <li key={slug}>
-            <Link
-              href={`/blog/${slug}`}
-              className="group/post flex items-baseline gap-4 py-2 text-[15px] leading-snug sm:gap-6"
-            >
-              <time
-                dateTime={dayjs(metadata.createdAt).toISOString()}
-                className="w-[4.5rem] shrink-0 text-sm text-foreground/62"
-              >
-                {dayjs(metadata.createdAt).format("MMM YYYY")}
-              </time>
-              <span className="font-semibold text-foreground decoration-foreground/40 underline-offset-4 group-hover/post:underline sm:truncate">
-                {metadata.title}
-              </span>
-            </Link>
-          </li>
-        ))}
-      </ul>
+      <div className="py-5">
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+          {allPosts.slice(0, 4).map((post) => (
+            <PostItem key={post.slug} post={post} />
+          ))}
+        </div>
+      </div>
 
-      <Link href="/blog" className="quiet-action mt-3">
-        all posts
-        <PixelIcon name="arrow" />
-      </Link>
+      <div className="flex justify-center pt-1 pb-1">
+        <Link href="/blog" className="quiet-action group">
+          All posts
+          <ArrowRight />
+        </Link>
+      </div>
     </Panel>
   );
 }

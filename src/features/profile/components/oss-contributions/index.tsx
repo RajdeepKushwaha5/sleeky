@@ -1,7 +1,7 @@
 import { Suspense } from "react";
 
 import { getLatestMergedPRs } from "../../data/oss-contributions";
-import { Panel, PanelHeader, PanelNote, PanelTitle } from "../panel";
+import { Panel, PanelHeader, PanelTitle } from "../panel";
 import {
   OSSContributionsFallback,
   OSSContributionsList,
@@ -13,8 +13,9 @@ export function OSSContributions() {
   return (
     <Panel id="oss-contributions">
       <PanelHeader>
-        <PanelTitle>Open source</PanelTitle>
-        <PanelNote>my latest merged pull requests</PanelNote>
+        <PanelTitle className="text-2xl sm:text-3xl">
+          Open Source Contributions
+        </PanelTitle>
       </PanelHeader>
 
       <Suspense fallback={<OSSContributionsFallback />}>

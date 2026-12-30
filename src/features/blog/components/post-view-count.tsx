@@ -1,5 +1,6 @@
 "use client";
 
+import { Eye } from "lucide-react";
 import { useEffect, useState } from "react";
 
 const VID_KEY = "sleeky_vid";
@@ -49,6 +50,7 @@ export function PostViewCount({ slug }: { slug: string }) {
 
   return (
     <div className="flex items-center gap-1 whitespace-nowrap">
+      <Eye className="size-3" aria-hidden="true" />
       <span>{views.toLocaleString()} views</span>
     </div>
   );
@@ -75,6 +77,7 @@ export function PostViewCountReadOnly({ slug }: { slug: string }) {
 
   return (
     <div className="flex items-center gap-1 whitespace-nowrap">
+      <Eye className="size-3" aria-hidden="true" />
       <span>{views.toLocaleString()} views</span>
     </div>
   );

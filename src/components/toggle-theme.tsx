@@ -1,18 +1,18 @@
 "use client";
 
+import { MoonStarIcon, SunIcon } from "lucide-react";
 import { useTheme } from "next-themes";
-import React, { useCallback } from "react";
+import React, { useCallback, useRef } from "react";
 
 import { META_THEME_COLORS } from "@/config/site";
 import { useMetaColor } from "@/hooks/use-meta-color";
 import { useSound } from "@/hooks/use-sound";
 
-import { PixelIcon } from "./pixel-icon";
-
 export function ToggleTheme() {
   const { resolvedTheme, setTheme } = useTheme();
   const { setMetaColor } = useMetaColor();
   const playClick = useSound("/audio/ui-sounds/click.wav");
+  const buttonRef = useRef<HTMLButtonElement>(null);
 
   const switchTheme = useCallback(() => {
     setTheme(resolvedTheme === "dark" ? "light" : "dark");
@@ -72,15 +72,23 @@ export function ToggleTheme() {
     [playClick, switchTheme]
   );
 
+  const isDark = resolvedTheme === "dark";
+
   return (
     <button
-      type="button"
+      ref={buttonRef}
       onClick={handleClick}
-      aria-label="Toggle theme"
-      className="theme-toggle"
+      aria-label="Toggle Theme"
+      className="relative flex h-9 w-[4.55rem] cursor-pointer items-center rounded-full border border-foreground/[0.06] bg-foreground/[0.055] p-1 shadow-[0_1px_0_rgba(255,255,255,0.62)_inset] transition-all duration-300 hover:bg-foreground/[0.075] dark:border-white/[0.06] dark:bg-white/[0.07] dark:shadow-[0_1px_0_rgba(255,255,255,0.08)_inset] dark:hover:bg-white/[0.1]"
     >
-      <PixelIcon name="sun" className="dark:hidden" />
-      <PixelIcon name="moon" className="hidden dark:block" />
+      <span
+        suppressHydrationWarning
+        className="absolute top-1 flex h-7 w-7 items-center justify-center rounded-full bg-background/92 shadow-[0_7px_18px_rgba(0,0,0,0.16),0_1px_0_rgba(255,255,255,0.75)_inset] transition-all duration-300 ease-out dark:bg-white/[0.12] dark:shadow-[0_8px_20px_rgba(0,0,0,0.3),0_1px_0_rgba(255,255,255,0.1)_inset]"
+        style={{ left: isDark ? "calc(100% - 2rem)" : "0.25rem" }}
+      >
+        <SunIcon className="size-4 text-foreground/70 transition-opacity duration-300 [html.dark_&]:opacity-0 [html.light_&]:opacity-100" />
+        <MoonStarIcon className="absolute size-4 text-white/72 transition-opacity duration-300 [html.dark_&]:opacity-100 [html.light_&]:opacity-0" />
+      </span>
     </button>
   );
 }

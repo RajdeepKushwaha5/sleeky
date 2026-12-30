@@ -46,7 +46,7 @@ export function ExperiencePositionItem({
             <div className="min-w-0 flex-1">
               <div className="flex items-start justify-between gap-3">
                 <div className="min-w-0">
-                  <h4 className="font-sans text-base font-semibold text-foreground/90 transition-colors duration-300 group-hover/exp:text-foreground">
+                  <h4 className="font-outfit text-base font-semibold text-foreground/90 transition-colors duration-300 group-hover/exp:text-foreground">
                     {position.title}
                     {position.link && (
                       <Link

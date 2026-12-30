@@ -8,7 +8,6 @@ import type { BlogPosting as PageSchema, WithContext } from "schema-dts";
 
 import { InlineTOC } from "@/components/inline-toc";
 import { MDX } from "@/components/mdx";
-import { PixelIcon } from "@/components/pixel-icon";
 import { SidebarTOC } from "@/components/sidebar-toc";
 import { Button } from "@/components/ui/button";
 import { ScrollProgress } from "@/components/ui/scroll-progress";
@@ -27,6 +26,7 @@ import {
 } from "@/features/blog/data/posts";
 import type { Post } from "@/features/blog/types/post";
 import { USER } from "@/features/profile/data/user";
+import { cn } from "@/lib/utils";
 
 export async function generateStaticParams() {
   const posts = await getAllPosts();
@@ -130,11 +130,17 @@ export default async function Page({
 
       <PostKeyboardShortcuts basePath="/blog" previous={previous} next={next} />
 
-      <div className="flex items-center justify-between px-4 pt-4 md:px-2">
-        <Link href="/blog" className="quiet-action">
-          <PixelIcon name="arrow" className="rotate-180" />
-          all posts
-        </Link>
+      <div className="flex items-center justify-between p-2 pl-4">
+        <Button
+          className="h-7 gap-2 rounded-lg px-0 font-mono text-muted-foreground"
+          variant="link"
+          asChild
+        >
+          <Link href="/blog">
+            <ArrowLeftIcon />
+            Blog
+          </Link>
+        </Button>
 
         <div className="flex items-center gap-2">
           <LLMCopyButtonWithViewOptions
@@ -164,18 +170,28 @@ export default async function Page({
         </div>
       </div>
 
-      <div className="relative flex gap-8 px-4 pt-6 md:px-2">
+      <div className="screen-line-after screen-line-before">
+        <div
+          className={cn(
+            "h-8",
+            "before:absolute before:-left-[100vw] before:-z-1 before:h-full before:w-[200vw]",
+            "before:bg-[repeating-linear-gradient(315deg,var(--pattern-foreground)_0,var(--pattern-foreground)_1px,transparent_0,transparent_50%)] before:bg-size-[10px_10px] before:[--pattern-foreground:var(--color-edge)]/56"
+          )}
+        />
+      </div>
+
+      <div className="relative flex gap-8 px-4">
         {/* Main Content */}
         <Prose className="min-w-0 flex-1">
-          <h1 className="mb-3 text-[clamp(1.9rem,7vw,2.375rem)] leading-[1.15] font-semibold tracking-[-0.02em]">
+          <h1 className="screen-line-after mb-6 font-semibold">
             {post.metadata.title}
           </h1>
 
-          <div className="not-prose mb-6 flex items-center gap-2 text-sm text-foreground/62">
+          <div className="not-prose mb-6 flex items-center gap-3 font-mono text-xs text-foreground/40">
             <time dateTime={dayjs(post.metadata.createdAt).toISOString()}>
-              {dayjs(post.metadata.createdAt).format("MMM D, YYYY")}
+              {dayjs(post.metadata.createdAt).format("DD.MM.YYYY")}
             </time>
-            <span aria-hidden>·</span>
+            <span className="text-foreground/20">•</span>
             <PostViewCount slug={slug} />
           </div>
 
@@ -187,7 +203,7 @@ export default async function Page({
             {post.metadata.category === "medium" ? (
               // For Medium posts, render HTML content directly
               <div
-                className="prose max-w-none font-sans text-foreground prose-zinc dark:prose-invert prose-headings:font-serif prose-headings:font-semibold prose-a:text-foreground prose-a:underline prose-a:underline-offset-4 prose-code:rounded-md prose-code:border prose-code:bg-muted/50 prose-code:px-[0.3rem] prose-code:py-[0.2rem] prose-code:text-sm prose-hr:border-edge"
+                className="prose max-w-none font-mono text-foreground prose-zinc dark:prose-invert prose-headings:font-sans prose-headings:font-semibold prose-a:text-foreground prose-a:underline prose-a:underline-offset-4 prose-code:rounded-md prose-code:border prose-code:bg-muted/50 prose-code:px-[0.3rem] prose-code:py-[0.2rem] prose-code:text-sm prose-hr:border-edge"
                 dangerouslySetInnerHTML={{ __html: post.content }}
               />
             ) : (
@@ -209,6 +225,8 @@ export default async function Page({
         {/* Sidebar TOC */}
         <SidebarTOC items={toc} />
       </div>
+
+      <div className="screen-line-before h-4 w-full" />
     </>
   );
 }

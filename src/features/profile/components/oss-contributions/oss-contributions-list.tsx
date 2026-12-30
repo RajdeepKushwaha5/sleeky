@@ -1,8 +1,8 @@
 "use client";
 
+import { ArrowRightIcon, LoaderIcon } from "lucide-react";
 import { use } from "react";
 
-import { PixelIcon } from "@/components/pixel-icon";
 import { GITHUB_USERNAME } from "@/config/site";
 
 import type { OSSContribution } from "../../types/oss-contributions";
@@ -17,30 +17,36 @@ export function OSSContributionsList({
 
   return (
     <>
-      {data.map((contribution) => (
-        <OSSContributionItem
-          key={contribution.id}
-          contribution={contribution}
-        />
-      ))}
+      <div className="border-t border-foreground/[0.06]">
+        {data.map((contribution) => (
+          <div
+            key={contribution.id}
+            className="border-b border-foreground/[0.06]"
+          >
+            <OSSContributionItem contribution={contribution} />
+          </div>
+        ))}
+      </div>
 
-      <a
-        href={`https://github.com/${GITHUB_USERNAME}`}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="quiet-action mt-2"
-      >
-        more on GitHub
-        <PixelIcon name="arrow" />
-      </a>
+      <div className="flex justify-center pt-6 pb-1">
+        <a
+          href={`https://github.com/${GITHUB_USERNAME}`}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="quiet-action group"
+        >
+          See more on GitHub
+          <ArrowRightIcon />
+        </a>
+      </div>
     </>
   );
 }
 
 export function OSSContributionsFallback() {
   return (
-    <p className="h-[200px] text-[15px] text-foreground/62">
-      fetching pull requests…
-    </p>
+    <div className="flex h-[200px] w-full items-center justify-center">
+      <LoaderIcon className="animate-spin text-muted-foreground" />
+    </div>
   );
 }

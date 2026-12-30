@@ -1,5 +1,6 @@
 "use client";
 
+import { ArrowUpIcon, ChevronLeftIcon, ChevronRightIcon } from "lucide-react";
 import {
   AnimatePresence,
   motion,
@@ -10,11 +11,6 @@ import { useRouter } from "next/navigation";
 import { startTransition, useEffect, useRef, useState } from "react";
 
 import { cn } from "@/lib/utils";
-
-import { PixelIcon } from "./pixel-icon";
-
-const BUTTON =
-  "grid size-11 cursor-pointer place-items-center text-foreground/62 transition-colors hover:text-foreground";
 
 const NAV_IDX_KEY = "__navIdx";
 const NAV_MAX_KEY = "__navMaxIdx";
@@ -107,46 +103,63 @@ export function ScrollTop({ className }: { className?: string }) {
   return (
     <div
       className={cn(
-        /* Above the bottom index on small screens, beside it on large ones. */
-        "scroll-controls fixed left-2 z-50 flex items-center bg-background/80",
-        "bottom-[calc(4rem+env(safe-area-inset-bottom,0px))]",
-        "xl:bottom-[calc(1rem+env(safe-area-inset-bottom,0px))] xl:left-8",
+        /* Float above the centered dock on mobile + tablet (where the wider
+           dock would otherwise collide with this left cluster); drop back to
+           the bottom-left corner on large screens where there's ample room. */
+        "fixed left-4 z-50 flex items-center gap-1.5",
+        "bottom-[calc(5.5rem+env(safe-area-inset-bottom,0px))]",
+        "lg:bottom-[calc(2rem+env(safe-area-inset-bottom,0px))] lg:left-8",
         className
       )}
     >
-      {canGoBack && (
+      {/* Back / Forward — all screen sizes */}
+      <div className="flex items-center overflow-hidden rounded-full border border-border/50 bg-background/80 shadow-lg backdrop-blur-xl">
         <button
-          type="button"
-          className={BUTTON}
-          onClick={() => router.back()}
+          onClick={() => canGoBack && router.back()}
+          disabled={!canGoBack}
+          className={cn(
+            "flex h-10 w-10 items-center justify-center transition-colors",
+            canGoBack
+              ? "cursor-pointer text-foreground/60 hover:bg-accent hover:text-foreground"
+              : "cursor-not-allowed text-foreground/20"
+          )}
           aria-label="Go back"
-        >
-          <PixelIcon name="arrow" className="rotate-180" />
-        </button>
-      )}
-      {canGoForward && (
-        <button
           type="button"
-          className={BUTTON}
-          onClick={() => router.forward()}
-          aria-label="Go forward"
         >
-          <PixelIcon name="arrow" />
+          <ChevronLeftIcon className="size-4" />
         </button>
-      )}
+        <div className="h-5 w-px bg-border/40" />
+        <button
+          onClick={() => canGoForward && router.forward()}
+          disabled={!canGoForward}
+          className={cn(
+            "flex h-10 w-10 items-center justify-center transition-colors",
+            canGoForward
+              ? "cursor-pointer text-foreground/60 hover:bg-accent hover:text-foreground"
+              : "cursor-not-allowed text-foreground/20"
+          )}
+          aria-label="Go forward"
+          type="button"
+        >
+          <ChevronRightIcon className="size-4" />
+        </button>
+      </div>
+
+      {/* Scroll to top */}
       <AnimatePresence>
         {showScrollTop && (
           <motion.button
-            type="button"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.15 }}
-            className={BUTTON}
+            initial={{ opacity: 0, scale: 0.8, x: -10 }}
+            animate={{ opacity: 1, scale: 1, x: 0 }}
+            exit={{ opacity: 0, scale: 0.8, x: -10 }}
+            whileHover={{ scale: 1.1 }}
+            whileTap={{ scale: 0.9 }}
+            transition={{ type: "spring", stiffness: 400, damping: 25 }}
+            className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-border/50 bg-background/80 shadow-lg backdrop-blur-xl transition-colors duration-300 hover:bg-accent sm:h-10 sm:w-10"
             onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-            aria-label="Scroll to top"
           >
-            <PixelIcon name="arrow" className="-rotate-90" />
+            <ArrowUpIcon className="size-5" />
+            <span className="sr-only">Scroll to top</span>
           </motion.button>
         )}
       </AnimatePresence>

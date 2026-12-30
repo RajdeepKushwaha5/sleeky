@@ -63,7 +63,7 @@ export const MAIN_NAV: NavItem[] = [
   },
   {
     title: "Contact Me",
-    href: "/#intro",
+    href: "/#contact",
   },
   {
     title: "Resume",

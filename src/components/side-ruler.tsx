@@ -25,6 +25,7 @@ const SECTION_IDS = [
   { id: "awards", label: "Awards" },
   { id: "certs", label: "Certs" },
   { id: "book-call", label: "Book Call" },
+  { id: "contact", label: "Contact" },
 ];
 
 // Route-based section mapping for non-home pages

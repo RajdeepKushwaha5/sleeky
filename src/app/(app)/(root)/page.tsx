@@ -2,59 +2,101 @@ import dayjs from "dayjs";
 import Script from "next/script";
 import type { ProfilePage as PageSchema, WithContext } from "schema-dts";
 
-import { PixelLandscape } from "@/features/landscape/components/pixel-landscape";
+import { FadeIn } from "@/components/ui/scroll-animations";
+import { About } from "@/features/profile/components/about";
 import { Awards } from "@/features/profile/components/awards";
 import { Blog } from "@/features/profile/components/blog";
+import { Certifications } from "@/features/profile/components/certifications";
+import { Contact } from "@/features/profile/components/contact";
 import { Experiences } from "@/features/profile/components/experiences";
 import { GitHubContributions } from "@/features/profile/components/github-contributions";
-import { Intro } from "@/features/profile/components/intro";
+import { Library } from "@/features/profile/components/library";
+import { LiveStatus } from "@/features/profile/components/live-status";
 import { OSSContributions } from "@/features/profile/components/oss-contributions";
+import { ProfileCover } from "@/features/profile/components/profile-cover";
 import { Projects } from "@/features/profile/components/projects";
-import { Screen } from "@/features/profile/components/screen";
-import { ScreenPaging } from "@/features/profile/components/screen-paging";
-import { SectionIndex } from "@/features/profile/components/section-index";
 import { TechStack } from "@/features/profile/components/tech-stack";
+import { TestimonialsMarquee as Testimonials } from "@/features/profile/components/testimonials-marquee";
 import { USER } from "@/features/profile/data/user";
+import { cn } from "@/lib/utils";
 
 export default function Page() {
   return (
-    <>
-      <PixelLandscape />
-      <ScreenPaging />
-      <div className="profile-shell relative mx-auto md:max-w-3xl">
-        <Script
-          id="profile-page-jsonld"
-          type="application/ld+json"
-          strategy="afterInteractive"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify(getPageJsonLd()).replace(/</g, "\\u003c"),
-          }}
-        />
-        <Screen id="intro">
-          <Intro />
-        </Screen>
-        <Screen id="work">
-          <Experiences />
-        </Screen>
-        <Screen id="builds">
-          <Projects />
-        </Screen>
-        <Screen id="toolkit">
-          <TechStack />
-          <GitHubContributions />
-        </Screen>
-        <Screen id="open-source">
-          <OSSContributions />
-        </Screen>
-        <Screen id="writing">
-          <Blog />
-        </Screen>
-        <Screen id="honors">
-          <Awards />
-        </Screen>
-      </div>
-      <SectionIndex />
-    </>
+    <div className="profile-shell relative mx-auto md:max-w-3xl">
+      <Script
+        id="profile-page-jsonld"
+        type="application/ld+json"
+        strategy="afterInteractive"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(getPageJsonLd()).replace(/</g, "\\u003c"),
+        }}
+      />
+      <ProfileCover />
+
+      <FadeIn>
+        <About />
+      </FadeIn>
+      <Separator />
+
+      <FadeIn>
+        <LiveStatus />
+      </FadeIn>
+      <Separator />
+      <FadeIn>
+        <Experiences />
+      </FadeIn>
+      <Separator />
+
+      <FadeIn>
+        <Projects />
+      </FadeIn>
+      <Separator />
+
+      <FadeIn>
+        <TechStack />
+      </FadeIn>
+      <Separator />
+
+      <FadeIn>
+        <Testimonials />
+      </FadeIn>
+      <Separator />
+
+      <FadeIn>
+        <Blog />
+      </FadeIn>
+      <Separator />
+
+      <FadeIn>
+        <GitHubContributions />
+      </FadeIn>
+      <Separator />
+
+      <FadeIn>
+        <OSSContributions />
+      </FadeIn>
+      <Separator />
+
+      <FadeIn>
+        <Awards />
+      </FadeIn>
+      <Separator />
+
+      <FadeIn>
+        <Certifications />
+      </FadeIn>
+      <Separator />
+
+      <FadeIn>
+        <Library />
+      </FadeIn>
+      <Separator />
+
+      <FadeIn>
+        <Contact />
+      </FadeIn>
+      <Separator />
+    </div>
   );
 }
 
@@ -71,4 +113,8 @@ function getPageJsonLd(): WithContext<PageSchema> {
       image: USER.avatar,
     },
   };
+}
+
+function Separator({ className }: { className?: string }) {
+  return <div className={cn("h-0 w-full", className)} />;
 }

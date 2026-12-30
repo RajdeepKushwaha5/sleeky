@@ -1,47 +1,96 @@
 "use client";
 
+import dayjs from "dayjs";
 import { use } from "react";
 
 import type { Activity } from "@/components/ui/contribution-graph";
+import {
+  ContributionGraph,
+  ContributionGraphBlock,
+  ContributionGraphCalendar,
+  ContributionGraphFooter,
+  ContributionGraphLegend,
+  ContributionGraphTotalCount,
+} from "@/components/ui/contribution-graph";
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from "@/components/ui/tooltip";
 import { GITHUB_USERNAME } from "@/config/site";
-
-import { toCommitWeeks } from "../../lib/commit-weeks";
-import { CommitField } from "./commit-field";
 
 export function GitHubContributionGraph({
   contributions,
 }: {
   contributions: Promise<Activity[]>;
 }) {
-  const weeks = toCommitWeeks(use(contributions));
-  if (weeks.length === 0) return null;
-
-  const total = weeks
-    .reduce((sum, week) => sum + week.total, 0)
-    .toLocaleString("en");
+  const data = use(contributions);
 
   return (
-    <>
-      <CommitField
-        weeks={weeks}
-        label={`${total} GitHub contributions in the last year, drawn as one flower per week`}
-      />
-      <p className="mt-2 text-sm text-foreground/62 short:mt-1">
-        <a
-          className="font-semibold text-foreground underline-offset-4 hover:underline"
-          href={`https://github.com/${GITHUB_USERNAME}`}
-          target="_blank"
-          rel="noopener"
-        >
-          {total} contributions
-        </a>{" "}
-        in the last year · each flower is a week, my best ones bloom orange
-      </p>
-    </>
+    <ContributionGraph
+      className="mx-auto py-2"
+      data={data}
+      blockSize={11}
+      blockMargin={3}
+      blockRadius={0}
+    >
+      <ContributionGraphCalendar
+        className="no-scrollbar px-2"
+        title="GitHub Contributions"
+      >
+        {({ activity, dayIndex, weekIndex }) => (
+          <Tooltip>
+            <TooltipTrigger asChild>
+              <g>
+                <ContributionGraphBlock
+                  activity={activity}
+                  dayIndex={dayIndex}
+                  weekIndex={weekIndex}
+                />
+              </g>
+            </TooltipTrigger>
+
+            <TooltipContent
+              sideOffset={0}
+              className="rounded-none border border-foreground/[0.1] bg-background px-2.5 py-1.5 shadow-none"
+            >
+              <p className="font-mono text-[10px] text-foreground/60">
+                {activity.count} contribution{activity.count !== 1 ? "s" : ""}{" "}
+                on {dayjs(activity.date).format("DD.MM.YYYY")}
+              </p>
+            </TooltipContent>
+          </Tooltip>
+        )}
+      </ContributionGraphCalendar>
+
+      <ContributionGraphFooter className="mt-3 px-2">
+        <ContributionGraphTotalCount>
+          {({ totalCount, year }) => (
+            <p className="font-mono text-[10px] text-foreground/35">
+              {totalCount.toLocaleString("en")} contributions in {year} on{" "}
+              <a
+                className="text-foreground/55 underline-offset-3 hover:underline"
+                href={`https://github.com/${GITHUB_USERNAME}`}
+                target="_blank"
+                rel="noopener"
+              >
+                GitHub
+              </a>
+              .
+            </p>
+          )}
+        </ContributionGraphTotalCount>
+
+        <ContributionGraphLegend />
+      </ContributionGraphFooter>
+    </ContributionGraph>
   );
 }
 
-/** Holds the field's height so nothing jumps when it arrives. */
 export function GitHubContributionFallback() {
-  return <div className="h-[176px]" />;
+  return (
+    <div className="flex h-[162px] w-full items-center justify-center">
+      <div className="h-4 w-4 animate-spin rounded-full border-2 border-foreground/20 border-t-foreground/50" />
+    </div>
+  );
 }
