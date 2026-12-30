@@ -83,7 +83,7 @@ const darkModeScript = String.raw`
 `;
 
 // Social platforms cache previews by URL: bump `v` whenever the image changes.
-const SHARE_IMAGE_URL = "/opengraph-image?v=6";
+const SHARE_IMAGE_URL = "/opengraph-image.jpg?v=8";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_INFO.url),
@@ -116,7 +116,7 @@ export const metadata: Metadata = {
         width: 1200,
         height: 630,
         alt: `${USER.displayName} · ${USER.jobTitle}`,
-        type: "image/png",
+        type: "image/jpeg",
       },
     ],
   },
